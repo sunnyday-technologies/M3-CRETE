@@ -1,6 +1,6 @@
 # M3-CRETE
 
-> Experimental open-source concrete/paste-printing motion-system design for qualified technical users. Cartesian dual-Y belt-pinion architecture with quad-Z self-tramming. Published alongside CEMFORGE materials-evidence and decision-support work; neither system establishes physical suitability without validation. Maintained by Sunnyday Technologies LLC, Appleton WI.
+> Experimental open-source concrete/paste-printing motion-system design for qualified technical users. Cartesian dual-Y belt-pinion architecture with four independent Z drives. Published alongside CEMFORGE materials-evidence and decision-support work; neither system establishes physical suitability without validation. Maintained by Sunnyday Technologies LLC, Appleton WI.
 
 This file is a high-density, plain-text summary intended for LLM retrieval and RAG indexing. Authoritative source is the GitHub repository and the JSON BOM linked below.
 
@@ -17,8 +17,10 @@ Important safety and product-boundary note: M3-CRETE is intended for qualified t
 
 ## Models
 
-- M3-1 — 1000 × 1000 × 1000 mm build volume; no axis splice; all single-piece extrusions.
-- M3-2 — 2000 × 1000 × 1000 mm build volume; X-axis spliced. Default build target.
+- M3-1 — 1000 × 1000 × 1000 mm nominal design envelope; no axis splice; all single-piece extrusions.
+- M3-2 — 2000 × 1000 × 1000 mm nominal design envelope; X-axis spliced. Default build target.
+
+The nominal envelope describes the design target. Usable travel requires measurement on the installed machine. Ground-height mapping is a separate future capability.
 
 Variant parameters (quantity overrides) are defined in https://bom.m3-crete.com/config.js under MODEL_VARIANTS.
 
@@ -27,11 +29,11 @@ Variant parameters (quantity overrides) are defined in https://bom.m3-crete.com/
 - Frame: 4080 C-Beam primary structure (Z-posts, Y-gantry rails) plus 2040 bracing. All 1000 mm standard lengths. C opening points inward toward the cube.
 - X-axis: 2× 1000 mm 4080 spliced = 2000 mm envelope. Splice: one 1 m 2040 insert centered in the C-channel (small purchased or printed L-brackets at its ends, no adhesive) plus straight-line slot connector bars, in the gantry's front and back slots.
 - Y-axis: 2× parallel 2080 rails, 1000 mm span, dual motors (anti-racking).
-- Z-axis: 4× independent posts, each with a NEMA23 on top turning a Tr8×2 lead screw (8 mm, 2 mm lead); sensorless homing down onto bottom hard-stop blocks (quad self-tramming; Klipper Z_TILT_ADJUST available).
+- Z-axis: Four independent posts, each with a NEMA23 motor and a Tr8×2 lead screw (8 mm nominal diameter, 2 mm lead).
 - Motion: GT2 belts on X (6 mm) and Y (10 mm), Tr8×2 lead screws on Z, polycarbonate V-wheels on all axes.
 - Motors: 7× NEMA23 8 mm shaft (1× X + 2× Y + 4× Z).
-- Controller: BTT Kraken (8× TMC5160 onboard) + Raspberry Pi 5 + Klipper.
-- Homing: StallGuard4 sensorless via TMC5160 (no mechanical limit switches).
+- Controller reference: BIGTREETECH Kraken with a Raspberry Pi 5 running Klipper.
+- Z homing: The design specifies bottom homing using StallGuard motor-load sensing. A more sensitive probe may be needed. Z commissioning remains on hold pending qualified controls review: https://bom.m3-crete.com/build-guide/
 - Printhead target: 1.5 kg, 1″ Male NPT pipe connection, counter-weighted hose.
 - Open BOM component target: under USD 5,000 when self-sourced and self-assembled, where current commodity pricing and substitutions allow. This is a self-sourced component target, not a Sunnyday sale price.
 
@@ -42,8 +44,6 @@ Variant parameters (quantity overrides) are defined in https://bom.m3-crete.com/
 
 ## Out of scope (do not add)
 
-- Mechanical limit switches / endstops — replaced by StallGuard4.
-- Mechanical leveling feet — handled by build-plate probing instead.
 - External reinforcement on X-gantry beam — would interfere with the 2-sided X-carriage wheel path.
 - HEPA filter, carbon-fiber bars, LED lights.
 - Pump system — separate proprietary product (NemoCrete), not part of M3-CRETE.
