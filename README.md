@@ -8,6 +8,15 @@ M3-CRETE is an experimental open-hardware reference design, not a consumer
 product, hobby kit, finished machine, certified construction printer, or
 structural concrete production system.
 
+> **Z commissioning is ON HOLD.** The November 29, 2026
+> [design-status update](https://github.com/sunnyday-technologies/M3-CRETE/commit/8fd1cc614f9e6c5746fef97081c7526c776ed25a)
+> retains bottom homing as design intent, with no preliminary trip to the top.
+> A qualified controls reviewer must reconcile the installed hardware, firmware
+> and commissioning plan before Z motion or homing commissioning. Independent
+> StallGuard stops do not establish coplanarity. See the
+> [review requirements and evidence limits](docs/z-commissioning-hold.md).
+> Documentation changes do not enable motion or release the hold.
+
 Read first:
 
 - [Safety Notice](SAFETY_NOTICE.md)
@@ -47,7 +56,8 @@ Reference placement approval does not establish manufacturing or physical valida
 | Spec | Value |
 |------|-------|
 | **Open BOM component target** | Under $5,000 for public mechanical/low-voltage reference components where current commodity pricing and substitutions allow; professional electrical/power-control scope is excluded |
-| **Configured design envelope** | Default M3-2 target: 2000 × 1000 × 1000 mm. The assembled external footprint and shipping configuration have not been physically verified here. |
+| **Nominal design envelope** | Default M3-2 target: X 2000 × Y 1000 × Z 1000 mm. This is not measured travel or a verified working volume. |
+| **Usable travel** | Requires measurement, defined coordinate offsets, clearances and reviewed limits on the installed machine. External footprint and shipping configuration are also unverified here. |
 | **Printhead weight** | ~1.5 kg |
 | **License** | CERN-OHL-W-2.0 |
 
@@ -123,8 +133,13 @@ M3-CRETE runs on established open-source toolchains. No proprietary software req
 
 Standard G-code workflows provide full, transparent control over toolpaths, layer heights, and extrusion parameters.
 
-Firmware configurations are maintained separately:
-[M3-CRETE-FIRMWARE](https://github.com/sunnyday-technologies/M3-CRETE-FIRMWARE)
+Development firmware artifacts are maintained in
+[M3-CRETE-FIRMWARE](https://github.com/sunnyday-technologies/M3-CRETE-FIRMWARE).
+Its Stage 1 Z commissioning is on hold. The [full-machine reference](firmware/README.md)
+and the staged firmware are inputs for qualified review, not approved install
+targets. The [commissioning hold](docs/z-commissioning-hold.md) applies to both.
+Neither repository snapshot proves the deployed configuration; existing macros
+and installers remain unchanged and can affect hardware if used.
 
 ---
 

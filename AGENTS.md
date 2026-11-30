@@ -35,26 +35,34 @@ review.
 
 ## M3-2 Specifications (Default Build)
 
+> **Current Z status (2026-11-29): commissioning ON HOLD.** The owner-requested
+> reconciliation follows commit `8fd1cc614f9e6c5746fef97081c7526c776ed25a`.
+> Bottom homing remains design intent, with no preliminary trip to the top.
+> Read `docs/z-commissioning-hold.md` before changing motion-related claims.
+> Earlier commissioning comments and hardware-validation claims do not release
+> the hold. Do not enable motion or alter runtime configuration as part of this
+> documentation work. Existing safety boundaries and Git approvals still apply.
+
 > **For the gate-verified assembly geometry (part family per interface, profiles,
 > orientation, tolerances), the authority is the CADCLAW spec + canon:
 > `../CADCLAW/docs/M3_FRAME_CANON.md` and `../CADCLAW/examples/m3_crete/`.** Some
 > lines in this section are dated/contradictory (e.g. "4080 Y-gantry rails" vs
 > "Y-axis: 2x 2080 rails"); when they disagree with the canon, the canon wins.
 
-- **Build volume:** 2000 x 1000 x 1000mm
+- **Nominal design envelope:** X 2000 x Y 1000 x Z 1000 mm. Usable travel, toolhead clearances and coordinate limits require installed-machine measurement and qualified review; these dimensions are not firmware limits.
 - **Frame (2026-04-14 update):** **4080 C-Beam** primary structure (Z-posts, Y-gantry rails) + 2040 bracing. **ALL 1000mm standard lengths** — shipping-constrained, single-SKU procurement. C opening points **inward** toward the printer cube (belt path runs inside the C). Supersedes the 2080/2040 + 1200mm plan from 2026-04-07.
-- **X-axis:** 2x 1000mm 4080 spliced = 2000mm build envelope. Each 2 m member (on M3-2: the 2 top X frame members + the X-gantry) is spliced with **one centered 1000mm 2040 insert** filling the C-channel, 500mm each side of the joint, anchored at each end by a small purchased or printed L-bracket into the C-beam's T-slot and the drilled hole in the 2040's end (bom/data.json ids 65, 85), **+ 4 straight-line slot connector bars** (id 5). Frame members take the bars in their top and bottom V-slots; the X-gantry takes them in its front and back slots, because the wheels run in its top and bottom slots and the X belt lies in its top slot (owner, 2026-10-13). Corner joints use T-plate or L-plate 5-screw connectors at every 4080 junction. **NO external reinforcement on the X-gantry beam** — the X-carriage is 2-sided (V-wheels on top AND bottom of exterior), so any protrusion past the 40mm faces blocks carriage travel.
+- **X-axis:** 2x 1000mm 4080 spliced = 2000mm nominal span, not verified usable travel. Each 2 m member (on M3-2: the 2 top X frame members + the X-gantry) is spliced with **one centered 1000mm 2040 insert** filling the C-channel, 500mm each side of the joint, anchored at each end by a small purchased or printed L-bracket into the C-beam's T-slot and the drilled hole in the 2040's end (bom/data.json ids 65, 85), **+ 4 straight-line slot connector bars** (id 5). Frame members take the bars in their top and bottom V-slots; the X-gantry takes them in its front and back slots, because the wheels run in its top and bottom slots and the X belt lies in its top slot (owner, 2026-10-13). Corner joints use T-plate or L-plate 5-screw connectors at every 4080 junction. **NO external reinforcement on the X-gantry beam** — the X-carriage is 2-sided (V-wheels on top AND bottom of exterior), so any protrusion past the 40mm faces blocks carriage travel.
 - **Y-axis:** 2x parallel 2080 rails, 1000mm span, dual motors (anti-racking)
-- **Z-axis (2026-10-11 update):** 4x independent posts, each with a NEMA23 on top turning a Tr8x2 lead screw (bom/data.json ids 87-91); sensorless homing DOWN onto bottom hard-stop blocks, no switches. Supersedes the belt-driven Z. CAD (2026-10-12, BOM v2.9.0): derived GrokBot motor mount on each post top (id 24) with a lock collar + 8x16x5 thrust bearing on each side of its floor (ids 90, 92); screw on the C-channel centreline 5 mm inside the open face; Tr8x2 nut block on the carriage plate (id 87), which runs about 1 mm off the post's open face (SN 001; BOM v2.12.0); 608ZZ (id 89) in a printed bottom holder that is also the hard stop (id 91). Frame spacers at the post-to-end-beam joints are 6 mm (measured on SN 001, 2026-10-12). `CAD/z_travel.py` measures the carriage stroke (728.87 mm), which sets firmware `position_max`.
+- **Z-axis (2026-10-11 reference; commissioning on hold):** 4x independent posts, each with a NEMA23 on top turning a Tr8x2 lead screw (bom/data.json ids 87-91). Bottom homing using StallGuard motor-load sensing is the design intent; sensing adequacy and any additional probe remain controls-review decisions. Supersedes the belt-driven Z. CAD (2026-10-12, BOM v2.9.0): derived GrokBot motor mount on each post top (id 24) with a lock collar + 8x16x5 thrust bearing on each side of its floor (ids 90, 92); screw on the C-channel centreline 5 mm inside the open face; Tr8x2 nut block on the carriage plate (id 87), which runs about 1 mm off the post's open face (SN 001; BOM v2.12.0); 608ZZ (id 89) in a printed bottom holder that is also the hard stop (id 91). Frame spacers at the post-to-end-beam joints are 6 mm (measured on SN 001, 2026-10-12). The historical CAD-derived carriage stroke (728.87 mm, associated with `CAD/z_travel.py`) is a review input, not verified usable travel or authority to set `position_max`.
 - **Gantry beam:** 2080 spanning Y, carried by dual-Y carriages
 - **Motion:** GT2 belts on X/Y, Tr8x2 lead screws on Z, polycarbonate V-wheels on all axes
 - **Motors:** 7x NEMA23 8mm shaft (1X + 2Y + 4Z). The pumping system is a separate, related project (see Product Decisions).
-- **Controller:** BTT Kraken (8x TMC5160 onboard) + Raspberry Pi 5 + Klipper
+- **Controller reference:** BTT Kraken + Raspberry Pi 5 + Klipper. The actual board revision, driver hardware, Klipper driver declaration and sense resistors must be reconciled by qualified controls review; historical driver labels are not installed-hardware evidence.
 - **Printhead:** 1.5kg target, 1" Male NPT pipe connection, counter-weighted hose
 
 ## Model Variants
-- **M3-1:** 1000x1000x1000mm (no splice, all single-piece extrusions)
-- **M3-2:** 2000x1000x1000mm (default, X-axis spliced)
+- **M3-1:** X 1000 x Y 1000 x Z 1000 mm nominal design envelope (no splice, all single-piece extrusions)
+- **M3-2:** X 2000 x Y 1000 x Z 1000 mm nominal design envelope (default, X-axis spliced)
 - **M3-4 (discontinued 2026-10-13):** was 2000x2000x1000mm. Its Y-gantry rails carry the Y belt inside the C-channel, so they can't take the centered 2040 splice.
 - Variants configured in `config.js` MODEL_VARIANTS with quantity overrides
 
@@ -67,7 +75,7 @@ review.
 | `CAD/Components/` | OpenBuilds STEP parts library (70 files, CC BY-SA 4.0) |
 | `CAD/Advanced/` | Extended/compatible parts (76 files) |
 | `CAD/m3_2_assembly.py` | CadQuery assembly script: loads `CAD/M3-2_V1.0_baseline.step`, writes a local candidate for verification before promotion to `CAD/M3-2_Assembly.step` |
-| `CAD/z_travel.py` | Measures the Z carriage stroke from the assembly; firmware `position_max` must stay inside it |
+| `CAD/z_travel.py` | Derives Z carriage stroke from the CAD assembly; installed usable travel and firmware limits still require measurement and controls review |
 | `CAD/derive_z_motor_mount.py`, `CAD/z_bottom_holder.py` | Generate the Z motor mount (from the GrokBot STEP) and the Z bottom bearing holder in `CAD/Custom/` |
 | `migration-005-supplier-coverage.sql` | Historical — data now in data.json |
 | `supabase-schema.sql` | Historical — Supabase removed, kept as reference |
@@ -179,39 +187,27 @@ review.
 - Verify no volume intersections
 - BOM cross-reference final audit
 
-## Design Exclusions
+## Design Exclusions and Review-Dependent Choices
 
-Explicit non-requirements for M3-CRETE. Documented to keep design
-discussions focused on the in-scope motion system.
+Reference BOM choices and exclusions for M3-CRETE. Sensing adequacy remains
+subject to the commissioning hold and qualified controls review.
 
-### ❌ NO mechanical limit switches / endstops
+### Homing sensing — qualified review required
 
-The system uses **StallGuard4 sensorless homing via the TMC5160 drivers
-on the BTT Kraken mainboard**. Every stepper axis (X, Y×2, Z×4) homes
-by detecting motor back-EMF when the carriage stalls against a hard
-stop — no contact switches needed on the machine.
+The reference BOM omits mechanical motion endstops; DIN-rail end-stop clamps
+are a different component. The November 29 hold supersedes the earlier blanket
+exclusion of additional homing sensors. Bottom Z homing using StallGuard is
+design intent, not validated sensing or proof of coplanarity. A qualified
+reviewer must establish adequacy at all four corners and whether a separate or
+more sensitive homing probe is required. Do not remove a review requirement
+because a historical BOM or note says "no endstops."
 
-- Driver: TMC5160 (8× onboard on BTT Kraken). Datasheet confirms
-  StallGuard on SPI + single-wire diag output.
-- Stepper spec: NEMA23 **8mm shaft** is REQUIRED for StallGuard
-  torque/inductance compatibility — see bom/data.json id 9 description.
-- Prior rationale captured in docs/session-2026-04-13-bom-audit.md
-  (section: "No Endstops Confirmed").
-- Migration history: `migration-001-wiring-overhaul.sql` removed
-  endstop switches from the BOM when the design migrated to StallGuard.
+### Leveling feet — reference BOM status (2026-04-21)
 
-**Any file or part entry still referencing limit switches / endstops
-on the machine itself is a stale leftover. Delete or reword, do not
-"add it back".** The only "endstops" in the current BOM are DIN-rail
-end-stop clamps (the plastic clips that hold terminal blocks against
-the DIN rail) — those are electrical panel hardware, not motion control.
-
-### ❌ NO leveling feet (2026-04-21 decision)
-
-Bed leveling is handled via measurement (probe / manual) on the build
-plate, not mechanical M16 feet on the frame. Removed from the SN 001
-buy list. If the frame needs to sit on something, printed or CNC'd
-base plates (local fabrication) carry that.
+The reference frame omits mechanical M16 feet; they were removed from the
+SN 001 buy list. This is not evidence of an implemented probe or validated
+leveling. Gantry geometry, the fixed Z datum and future ground-height mapping
+are separate review topics under `docs/z-commissioning-hold.md`.
 
 ### ❌ NO external reinforcement on X-gantry beam (2026-04-22 decision)
 

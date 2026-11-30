@@ -85,7 +85,7 @@ pattern there is not modeled yet.
 - Pulley grub screws (pre-installed from supplier)
 - X-axis belt-and-pinion drivetrain details (belt clamps, idlers on the carriage)
 - Cable management (covered by drag chain + sleeving + glands in main BOM)
-- Mechanical endstops / limit switches — NO endstops on this machine: StallGuard4 sensorless homing via TMC5160. See .claude/CLAUDE.md 'Design Exclusions'.
-- Leveling feet — using bed-probe leveling, not mechanical M16 feet (2026-04-21)
+- Mechanical motion endstops / limit switches are absent from this reference BOM. Bottom Z homing using StallGuard remains design intent, with commissioning on hold; qualified controls review must determine sensing adequacy and whether an additional homing probe is needed. See the [review requirements](../docs/z-commissioning-hold.md).
+- Mechanical M16 leveling feet are absent from the reference frame (2026-04-21). This does not establish a working probe, gantry tramming or ground-height mapping.
 - Enclosure panels / HEPA / LED / carbon fiber — per Nick's explicit exclusions
 - Power supply, electronics, wiring
