@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <title>M3-CRETE Software Setup: Install Klipper Step-by-Step (Beginner Guide)</title>
-  <meta name="description" content="Part 3 of the M3-CRETE build series. A plain-language, step-by-step guide to installing all the software for the M3-CRETE concrete 3D printer: flash the Raspberry Pi, set up Klipper, Moonraker, Mainsail, and KlipperScreen, flash the BTT Kraken board, install the M3-CRETE config. Z-motion commissioning is on hold." />
+  <title>M3-CRETE Software Preparation and Controls Review — Z Commissioning on Hold</title>
+  <meta name="description" content="Part 3 of the M3-CRETE reference series: standalone Raspberry Pi preparation and records for qualified controls review. Machine firmware deployment, Z motion and homing are not authorized by this guide; the commissioning hold remains in force." />
   <!-- Open Graph -->
-  <meta property="og:title" content="M3-CRETE Software Setup: Install Klipper Step-by-Step (Beginner Guide)" />
-  <meta property="og:description" content="Plain-language guide to installing all M3-CRETE printer software: Raspberry Pi image, Klipper, Moonraker, Mainsail, KlipperScreen, flashing the BTT Kraken. Z-motion commissioning is on hold." />
+  <meta property="og:title" content="M3-CRETE Software Preparation and Controls Review" />
+  <meta property="og:description" content="Standalone Pi preparation and controls-review records. This guide does not authorize machine deployment or motion; Z commissioning remains on hold." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://bom.m3-crete.com/build-guide/software/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="M3-CRETE Software Setup: Install Klipper Step-by-Step" />
-  <meta name="twitter:description" content="Plain-language guide to installing all M3-CRETE printer software. Z-motion commissioning is on hold." />
+  <meta name="twitter:title" content="M3-CRETE Software Reference — Z Commissioning on Hold" />
+  <meta name="twitter:description" content="Standalone Pi preparation and qualified controls review. No machine deployment or motion is authorized by this guide." />
   <link rel="canonical" href="https://bom.m3-crete.com/build-guide/software/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -219,22 +219,21 @@
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "How to install the M3-CRETE printer software (Klipper)",
-    "description": "Step-by-step beginner guide to installing all software for the M3-CRETE open-source concrete 3D printer: Raspberry Pi image, Klipper, Moonraker, Mainsail, KlipperScreen, flashing the BTT Kraken board, installing the M3-CRETE config. Z-motion commissioning is on hold.",
-    "totalTime": "PT2H",
+    "name": "Standalone Pi preparation and M3-CRETE controls-review records",
+    "description": "Prepare a standalone Raspberry Pi and gather hardware, firmware and configuration records for qualified controls review. This guide does not authorize deployment to a connected machine, Z motion or homing. The commissioning hold remains in force.",
     "tool": [
       {"@type": "HowToTool", "name": "Raspberry Pi 5"},
       {"@type": "HowToTool", "name": "microSD card (32 GB or larger)"},
-      {"@type": "HowToTool", "name": "BigTreeTech Kraken control board"},
-      {"@type": "HowToTool", "name": "USB cable (Pi to Kraken)"},
+      {"@type": "HowToTool", "name": "Kraken hardware identification record"},
+      {"@type": "HowToTool", "name": "Existing firmware and configuration snapshots"},
       {"@type": "HowToTool", "name": "A computer with an SD card reader"}
     ],
     "step": [
-      {"@type": "HowToStep", "name": "Put the software on the Raspberry Pi", "url": "https://bom.m3-crete.com/build-guide/software/#part1"},
-      {"@type": "HowToStep", "name": "Turn it on and open the dashboard", "url": "https://bom.m3-crete.com/build-guide/software/#part2"},
-      {"@type": "HowToStep", "name": "Put firmware on the control board", "url": "https://bom.m3-crete.com/build-guide/software/#part3"},
-      {"@type": "HowToStep", "name": "Install the M3-CRETE settings", "url": "https://bom.m3-crete.com/build-guide/software/#part4"},
-      {"@type": "HowToStep", "name": "Check that everything is talking", "url": "https://bom.m3-crete.com/build-guide/software/#part5"}
+      {"@type": "HowToStep", "name": "Prepare a standalone Raspberry Pi", "url": "https://bom.m3-crete.com/build-guide/software/#part1"},
+      {"@type": "HowToStep", "name": "Open the standalone Pi dashboard", "url": "https://bom.m3-crete.com/build-guide/software/#part2"},
+      {"@type": "HowToStep", "name": "Review the control-board firmware record", "url": "https://bom.m3-crete.com/build-guide/software/#part3"},
+      {"@type": "HowToStep", "name": "Review configuration and installer behavior", "url": "https://bom.m3-crete.com/build-guide/software/#part4"},
+      {"@type": "HowToStep", "name": "Record limits of software status evidence", "url": "https://bom.m3-crete.com/build-guide/software/#part5"}
     ],
     "publisher": {"@type": "Organization", "name": "Sunnyday Technologies", "url": "https://sunn3d.com"},
     "license": "https://creativecommons.org/licenses/by/4.0/"
@@ -268,28 +267,27 @@
       <a class="series-step done" href="/build-guide/validation/"><span class="n">Part 4</span>Validation</a>
     </nav>
 
-    <h1>M3-CRETE Software Setup</h1>
-<div class="callout warn" id="z-homing-hold"><p><strong>Z-homing commissioning hold.</strong> Do not use this guide to commission Z motion or homing. A qualified controls reviewer must first reconcile the hardware, installed firmware and commissioning plan for this machine.</p></div>
-    <p class="lede">These development notes describe the current software reference and limited motion-check preparation for qualified technical teams. They are not a complete installation, controls-validation, cybersecurity, commissioning, or safety procedure.</p>
+    <h1>M3-CRETE Software Preparation and Controls Review</h1>
+<div class="callout warn" id="z-homing-hold"><p><strong>Z-homing commissioning hold.</strong> Do not use this guide to commission Z motion or homing. A qualified controls reviewer must first reconcile the hardware, installed firmware and commissioning plan for this machine. See the <a href="https://github.com/sunnyday-technologies/M3-CRETE/blob/main/docs/z-commissioning-hold.md">review requirements and evidence record</a>. Documentation changes do not release this hold.</p></div>
+    <p class="lede">Only the standalone Pi preparation below remains an active software procedure. It does not change the installed machine. Control-board flashing, configuration deployment and commissioning instructions are withdrawn pending qualified review.</p>
 
     <div class="meta-cards">
       <div class="meta-card"><div class="k">Part</div><div class="v">3 of 4</div></div>
-      <div class="meta-card"><div class="k">Time</div><div class="v">~2 hours</div></div>
-      <div class="meta-card"><div class="k">Difficulty</div><div class="v">Beginner</div></div>
-      <div class="meta-card"><div class="k">Tools</div><div class="v">Pi + computer</div></div>
+      <div class="meta-card"><div class="k">Status</div><div class="v">Z on hold</div></div>
+      <div class="meta-card"><div class="k">Audience</div><div class="v">Qualified team</div></div>
+      <div class="meta-card"><div class="k">Scope</div><div class="v">Preparation / review</div></div>
     </div>
 
     <div class="callout warn">
       <span class="tag">Before you start</span>
-      <p>Finish <strong>Part 1 (Frame)</strong> and <strong>Part 2 (Wiring)</strong> first. The motors and the control board must already be wired and checked. For this guide, keep the big power supply and the pump <strong>turned off</strong> — we only need the small power for the board and the Raspberry Pi. Motors can move on their own during testing, so keep your hands and tools away from moving parts.</p>
+      <p>Use a standalone Pi disconnected from the Kraken and machine controls for Parts 1–2. Do not alter the machine's existing installation, connect the prepared Pi to the machine, or run the M3-CRETE installer from this guide. Machine deployment and any later tests require a separately reviewed controls plan.</p>
     </div>
 
     <h2>What you need</h2>
     <ul>
       <li>A <strong>Raspberry Pi 5</strong> (the small computer that is the printer's brain).</li>
       <li>A <strong>microSD card</strong>, 32 GB or bigger, plus a way to plug it into your computer (a card reader).</li>
-      <li>The <strong>BigTreeTech Kraken</strong> control board, already wired to the 4 Z motors (from Part 2).</li>
-      <li>A <strong>USB cable</strong> to connect the Pi to the Kraken board.</li>
+      <li>Existing hardware, firmware and configuration records for the controls review; no machine connection is needed for this document review.</li>
       <li>A touchscreen for the Pi (optional but recommended).</li>
       <li>A home <strong>Wi-Fi</strong> network, and another computer or phone with a web browser.</li>
     </ul>
@@ -307,8 +305,8 @@
       <dt>Config</dt><dd>The settings file that tells Klipper about <em>this</em> machine (its motors, board, and limits).</dd>
     </dl>
 
-    <h2 id="part1">Part 1 — Put the software on the Raspberry Pi</h2>
-    <p>We will copy a ready-made printer operating system, called <strong>MainsailOS</strong>, onto the microSD card. MainsailOS already includes Klipper, Moonraker, and Mainsail.</p>
+    <h2 id="part1">Part 1 — Prepare a standalone Raspberry Pi</h2>
+    <p>This optional preparation uses a separate microSD card for the standalone Pi, not the machine's existing card. <strong>MainsailOS</strong> includes Klipper, Moonraker, and Mainsail. This preparation does not establish compatibility with the installed machine.</p>
 
     <div class="step">
       <div class="step-head"><span class="step-num">1</span><h3>Install Raspberry Pi Imager</h3></div>
@@ -329,7 +327,7 @@
       <div class="step-head"><span class="step-num">3</span><h3>Set up Wi-Fi and turn on remote access</h3></div>
       <p>Before writing, click the <strong>gear / edit settings</strong> button. This part saves a lot of trouble later. Set:</p>
       <ul>
-        <li><strong>Hostname:</strong> <code>m3crete</code> (this becomes the web address).</li>
+        <li><strong>Hostname:</strong> use an unused name distinct from the machine, such as <code>m3crete-prep</code> (this becomes the web address).</li>
         <li><strong>Enable SSH</strong> and set a username and password. (SSH is a way to type commands into the Pi from your computer. Write the username and password down.)</li>
         <li><strong>Wi-Fi:</strong> your network name and password.</li>
         <li><strong>Country / time zone:</strong> your own.</li>
@@ -337,7 +335,7 @@
       <p>Then click <strong>Write</strong>. Wait for it to finish. This takes several minutes.</p>
     </div>
 
-    <h2 id="part2">Part 2 — Turn it on and open the dashboard</h2>
+    <h2 id="part2">Part 2 — Open the standalone Pi dashboard</h2>
 
     <div class="step">
       <div class="step-head"><span class="step-num">4</span><h3>Boot the Pi</h3></div>
@@ -347,110 +345,39 @@
     <div class="step">
       <div class="step-head"><span class="step-num">5</span><h3>Open Mainsail in a browser</h3></div>
       <p>On your phone or computer (on the same Wi-Fi), open a browser and go to:</p>
-      <pre><code>http://m3crete.local/</code></pre>
-      <p>You should see the <strong>Mainsail</strong> dashboard. It will show an error like "Klipper not ready" — that is normal for now. We fix it in the next parts.</p>
+      <pre><code>http://m3crete-prep.local/</code></pre>
+      <p>You should see the <strong>Mainsail</strong> dashboard. A message such as "Klipper not ready" is expected without a connected controller. Stop at this standalone state; the following sections are review requirements, not deployment steps.</p>
       <div class="callout">
         <span class="tag">If that address does not work</span>
         <p>Find the Pi's IP address (check your router, or the Pi's screen) and use that instead, like <code>http://192.168.1.50/</code>.</p>
       </div>
     </div>
 
-    <h2 id="part3">Part 3 — Put firmware on the control board (Kraken)</h2>
-    <p>The Kraken board needs its own small program (firmware). We build it on the Pi, then copy it to the board's microSD card.</p>
+    <h2 id="part3">Part 3 — Review the control-board firmware record</h2>
+    <p>The controls reviewer needs the exact Kraken revision and driver hardware, MCU firmware build settings, Klipper revision and installed-machine identity. Generic board settings or a successful firmware flash do not establish that motion is suitable for this machine. This guide no longer provides a machine flashing procedure.</p>
 
-    <div class="step">
-      <div class="step-head"><span class="step-num">6</span><h3>Connect to the Pi with SSH</h3></div>
-      <p>On your computer, open a terminal (on Windows, use "PowerShell" or "Windows Terminal"). Type this, using the username you chose, then press Enter and authenticate when prompted.</p>
-      <pre><code>ssh youruser@m3crete.local</code></pre>
-      <p>You are now "inside" the Pi. The commands below are typed here.</p>
-    </div>
+    <h2 id="part4">Part 4 — Review configuration and installer behavior</h2>
+    <p><a href="https://github.com/sunnyday-technologies/M3-CRETE-FIRMWARE">M3-CRETE-FIRMWARE</a> contains development configuration and an installer, not a commissioning release. The reviewer must compare the installed configuration with both repositories, including all includes, startup actions, homing overrides, force-move paths and macros.</p>
+    <p>The unchanged <code>install.sh</code> replaces the machine configuration and restarts services. Its presence and historical instructions are not approval to use it. Do not run it, enable optional includes or deploy repository settings to the machine from this guide.</p>
 
-    <div class="step">
-      <div class="step-head"><span class="step-num">7</span><h3>Build the firmware</h3></div>
-      <p>Type these two lines, one at a time:</p>
-      <pre><code>cd ~/klipper
-make menuconfig</code></pre>
-      <p>A blue menu opens. Use the arrow keys and Enter to set these options (leave everything else as it is):</p>
-      <ul>
-        <li>Micro-controller Architecture → <strong>STMicroelectronics STM32</strong></li>
-        <li>Processor model → <strong>STM32H723</strong></li>
-        <li>Bootloader offset → <strong>128KiB bootloader</strong></li>
-        <li>Clock Reference → <strong>25 MHz crystal</strong></li>
-        <li>Communication interface → <strong>USB (on PA11/PA12)</strong></li>
-      </ul>
-      <p>Press <strong>Q</strong> to quit the menu, then <strong>Y</strong> to save. Now build it:</p>
-      <pre><code>make</code></pre>
-      <p>When it finishes, the new firmware file is at <code>~/klipper/out/klipper.bin</code>.</p>
-    </div>
-
-    <div class="step">
-      <div class="step-head"><span class="step-num">8</span><h3>Copy the firmware to the Kraken</h3></div>
-      <ul>
-        <li>Take the <strong>Kraken's</strong> microSD card out and put it in your computer. Make sure it is formatted <strong>FAT32</strong> and is empty.</li>
-        <li>Copy <code>klipper.bin</code> onto the card and <strong>rename it exactly</strong> to <code>firmware.bin</code>.</li>
-        <li>Put the card back in the Kraken. Turn the board off, then on. Wait about 15–30 seconds — the board flashes itself.</li>
-      </ul>
-      <div class="callout">
-        <span class="tag">How to know it worked</span>
-        <p>Take the card out and check it on your computer. If the file is now named <code>FIRMWARE.CUR</code>, the board flashed correctly. Put the card back in the Kraken.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-head"><span class="step-num">9</span><h3>Connect the board to the Pi</h3></div>
-      <p>Plug the USB cable from the Kraken into the Raspberry Pi. Make sure the board has its own power (the logic power, not the big motor supply yet).</p>
-    </div>
-
-    <h2 id="part4">Part 4 — Install the M3-CRETE settings</h2>
-    <p>Now we add the M3-CRETE config (the settings for this exact machine) and the touchscreen app. One script does it all.</p>
-
-    <div class="step">
-      <div class="step-head"><span class="step-num">10</span><h3>Download and run the installer</h3></div>
-      <p>Back in the SSH window (inside the Pi), type these lines one at a time:</p>
-      <pre><code>cd ~
-git clone https://github.com/sunnyday-technologies/M3-CRETE-FIRMWARE.git
-cd M3-CRETE-FIRMWARE
-bash install.sh</code></pre>
-      <p>The installer will:</p>
-      <ul>
-        <li>Put the M3-CRETE config into place (it backs up any old one first).</li>
-        <li>Install <strong>KlipperScreen</strong> for the touchscreen.</li>
-        <li>Find your Kraken board automatically and fill in its address.</li>
-        <li>Restart everything.</li>
-      </ul>
-      <p>If you do not want the touchscreen app, run <code>bash install.sh --no-screen</code> instead.</p>
-    </div>
-
-    <h2 id="part5">Part 5 — Check that everything is talking</h2>
-
-    <div class="step">
-      <div class="step-head"><span class="step-num">11</span><h3>Look for "Ready"</h3></div>
-      <p>Go back to Mainsail in your browser (<code>http://m3crete.local/</code>) and refresh the page. At the top it should now say <strong>Klipper: Ready</strong>. That means the Pi and the board are talking. 🎉</p>
-      <div class="callout warn">
-        <span class="tag">If it does not say Ready</span>
-        <p>The most common cause is the board address. In the SSH window type <code>ls /dev/serial/by-id/</code> and copy the line that has "Klipper" in it. Then in Mainsail open <code>printer.cfg</code>, find the <code>serial:</code> line near the top, and paste your line after <code>serial: /dev/serial/by-id/</code>. Click <strong>Save &amp; Restart</strong>.</p>
-      </div>
-    </div>
+    <h2 id="part5">Part 5 — Record limits of software status evidence</h2>
+    <p><strong>Klipper: Ready</strong> is a software status, not evidence of correct corner mapping, sensing, clearances, usable travel, coplanarity or protective stopping. Existing status records may be included in the review; no connection, restart or motion test is required by this page.</p>
 
     <h2 id="part6">Z motion and homing on hold</h2>
-    <p>Do not use this section for commissioning. Follow the <a href="#z-homing-hold">qualified controls review requirement</a>.</p>
+    <p>Bottom homing remains the design intent, with no preliminary trip to the top. It is not an approved motion sequence. Follow the <a href="#z-homing-hold">qualified controls review requirement</a>.</p>
     <div class="callout warn">
-      <span class="tag">Safety</span>
-      <p>Stand clear of the machine. A motor can spin a belt or move the gantry. Keep the big motor power supply and the pump <strong>off</strong>. Have your hand near the printer's power switch so you can cut power fast if something looks wrong.</p>
+      <span class="tag">Review boundary</span>
+      <p>Qualified controls, electrical and product-safety reviewers must define machine protection, stopping, power-loss and restart behavior for a separately authorized test plan. These documentation changes do not provide that approval or alter the installed controls.</p>
     </div>
 
-    <h2>Quick checklist</h2>
-    <p>Print this page and tick the boxes as you go.</p>
+    <h2>Review record</h2>
+    <p>Record evidence and unresolved items. Completion does not release the hold.</p>
     <ul class="checklist">
-      <li>Raspberry Pi Imager installed on my computer.</li>
-      <li>MainsailOS written to the microSD card, with Wi-Fi, SSH, and hostname set.</li>
-      <li>Pi boots and Mainsail opens at <code>http://m3crete.local/</code>.</li>
-      <li>Klipper firmware built on the Pi (<code>make menuconfig</code> + <code>make</code>).</li>
-      <li>Firmware copied to the Kraken as <code>firmware.bin</code>; it became <code>FIRMWARE.CUR</code>.</li>
-      <li>Kraken connected to the Pi by USB and powered (logic power).</li>
-      <li>M3-CRETE installer run (<code>bash install.sh</code>).</li>
-      <li>KlipperScreen shows on the touchscreen (if used).</li>
-      <li>Mainsail says <strong>Klipper: Ready</strong>.</li>
+      <li>Hardware and installed software revisions identified.</li>
+      <li>Complete configuration, includes, macros and deployment behavior reconciled.</li>
+      <li>Nominal envelope distinguished from measured usable travel and software limits.</li>
+      <li>Evidence gaps and acceptance criteria assigned to qualified reviewers.</li>
+      <li>Separate controls change and commissioning authorization still required.</li>
     </ul>
 
     <h2>If you get stuck</h2>
@@ -462,7 +389,7 @@ bash install.sh</code></pre>
 
     <div class="callout">
       <span class="tag">Next</span>
-      <p><a href="/build-guide/validation/"><strong>Part 4 — Preliminary Motion Checkout.</strong></a> Review the commissioning hold and the professional verification work that remains. It is not safety qualification or permission to print.</p>
+      <p><a href="/build-guide/validation/"><strong>Part 4 — Commissioning Hold and Review Requirements.</strong></a> Review the evidence and professional verification work that remain. It is not safety qualification or permission to print.</p>
     </div>
 
     <hr />

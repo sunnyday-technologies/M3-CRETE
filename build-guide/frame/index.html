@@ -141,7 +141,7 @@
     </nav>
 
     <h1>M3-CRETE Frame Assembly</h1>
-<div class="callout warn" id="z-homing-hold"><p><strong>Z-homing commissioning hold.</strong> Do not use this guide to commission Z motion or homing. A qualified controls reviewer must first reconcile the hardware, installed firmware and commissioning plan for this machine.</p></div>
+<div class="callout warn" id="z-homing-hold"><p><strong>Z-homing commissioning hold.</strong> Do not use this guide to commission Z motion or homing. A qualified controls reviewer must first reconcile the hardware, installed firmware and commissioning plan for this machine. See the <a href="https://github.com/sunnyday-technologies/M3-CRETE/blob/main/docs/z-commissioning-hold.md">review requirements and evidence record</a>. Documentation changes do not release this hold.</p></div>
     <p class="lede">These development notes describe the reference frame sequence in plain language for qualified technical teams. They do not establish structural adequacy, load capacity, accuracy, or assembly safety and do not replace engineering review, measured inspection, guarding, or an approved work plan.</p>
 
     <div class="meta-cards">
@@ -186,7 +186,7 @@
       <dt>Eccentric spacer</dt><dd>A spacer with an off-center hole. Turning it pushes a wheel tighter or looser against the beam.</dd>
       <dt>Gantry</dt><dd>The bridge that carries the print head and slides along the rails.</dd>
       <dt>Z-post</dt><dd>An upright beam. The gantry moves up and down these.</dd>
-      <dt>Plumb / square / tram</dt><dd>Plumb = perfectly upright. Square = corners are true 90°. Tram = everything lined up flat and even.</dd>
+      <dt>Plumb / square / tram</dt><dd>Plumb refers to vertical alignment; square to perpendicular geometry. Tramming aligns the gantry to a defined reference plane within a measured tolerance.</dd>
       <dt>GT2 belt</dt><dd>A toothed rubber belt that the motors pull to move the X and Y axes.</dd>
       <dt>Idler</dt><dd>A smooth pulley the belt wraps around to change direction.</dd>
       <dt>Lead screw</dt><dd>A threaded rod. The Z motor turns it, and a nut on the carriage climbs or descends it.</dd>
@@ -199,8 +199,8 @@
       <li><strong>One length of beam.</strong> Every main beam is cut to the same canonical length — no custom cuts. Check the BOM for the exact number.</li>
       <li><strong>Open channels face inward.</strong> The C-beams point their open side toward the center of the printer, so the belts and Z lead screws run inside, away from most concrete spray.</li>
       <li><strong>The long X-beam is two beams spliced in the middle.</strong> The join uses an internal connector that sits <em>below</em> the wheel path, plus bonded V-slot bars inside the channel. Nothing sticks out to block the wheels.</li>
-      <li><strong>Four Z motors, one lead screw each.</strong> Each corner has its own motor on top of its post turning a lead screw, so the gantry can level itself in software later.</li>
-      <li><strong>No leveling feet.</strong> Leveling is done by measurement at the print surface, not by adjustable feet.</li>
+      <li><strong>Four Z motors, one lead screw each.</strong> Each corner has its own motor on top of its post turning a lead screw. Independent drives do not establish coplanarity or a validated software-tramming capability; both require qualified review and measured evidence.</li>
+      <li><strong>No leveling feet in the reference frame.</strong> Gantry alignment, the fixed Z home datum and future ground-height mapping are separate review topics; no implemented leveling capability is established here.</li>
     </ul>
 
     <h2>Build it</h2>
@@ -255,7 +255,7 @@
     <div class="step">
       <div class="step-head"><span class="step-num">10</span><h3>Route the belts and fit the Z lead screws</h3></div>
       <p>Run each 10 mm Y belt as a loop inside its Y rail's C-channel. Lay the 6 mm X belt as a single fixed strand in the top V-slot of the X beam, where the carriage's pinion drive rolls along it. Anchor the belt ends and take up the slack using the motor-mount slots. Leave final tensioning for the validation step; for now, just remove the slack.</p>
-      <p>For each Z-post, bolt the nut block to the inside of the Z carriage plate: two M5 bolts go through the plate's holes into the block, with a nut inside the C-beam opening if a bolt needs one. Press a 608 bearing into the bottom holder from below, rest the holder on the top edge of the bottom plate, and bolt it into the slots in the channel floor. Thread the lead screw through the nut block and into the bottom bearing, where it floats freely. At the top, one thrust bearing and lock collar go under the motor mount's floor and the other pair goes on top of it, reached through the mount's side window. Clamp both collars snug against their bearings so the screw hangs from the mount with no end play, then join the screw to the motor shaft with the 8 mm coupler. Each holder sits on its own bottom plate, so all four stops end up at the same height.</p>
+      <p>For each Z-post, bolt the nut block to the inside of the Z carriage plate: two M5 bolts go through the plate's holes into the block, with a nut inside the C-beam opening if a bolt needs one. Press a 608 bearing into the bottom holder from below, rest the holder on the top edge of the bottom plate, and bolt it into the slots in the channel floor. Thread the lead screw through the nut block and into the bottom bearing, where it floats freely. At the top, one thrust bearing and lock collar go under the motor mount's floor and the other pair goes on top of it, reached through the mount's side window. Clamp both collars snug against their bearings so the screw hangs from the mount with no end play, then join the screw to the motor shaft with the 8 mm coupler. Each holder references its own bottom plate; the four stop heights and gantry geometry require measurement against a common datum and qualified controls review.</p>
     </div>
 
     <div class="step">

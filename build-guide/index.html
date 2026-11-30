@@ -554,7 +554,7 @@
 
   <main class="pillar-content">
 <h1 id="m3-crete-experimental-build-reference">M3-CRETE Experimental Build Reference: BOM, CAD, and Checkout Limits</h1>
-<blockquote id="z-homing-hold"><p><strong>Z-homing commissioning hold.</strong> Do not use this guide to commission Z motion or homing. A qualified controls reviewer must first reconcile the hardware, installed firmware and commissioning plan for this machine.</p></blockquote>
+<blockquote id="z-homing-hold"><p><strong>Z-homing commissioning hold.</strong> Do not use this guide to commission Z motion or homing. A qualified controls reviewer must first reconcile the hardware, installed firmware and commissioning plan for this machine. See the <a href="https://github.com/sunnyday-technologies/M3-CRETE/blob/main/docs/z-commissioning-hold.md">review requirements and evidence record</a>. Documentation changes do not release this hold.</p></blockquote>
 <p class="edition-note"><strong>November 25 design reference.</strong> <a href="https://sunn3d.com/read/sunn3d-paper-m3-2-drive-design/">Four lead screws carry the M3-2 gantry</a>. Free after browser verification.</p>
 <blockquote>
 <p>M3-CRETE is an experimental open-hardware motion-system design. This page organizes development artifacts for qualified technical teams to inspect and adapt; it is not construction instruction, commissioning approval, or evidence that a physical machine has been validated. Covered hardware is published under <a href="https://ohwr.org/cern_ohl_w_v2.txt">CERN-OHL-W-2.0</a>, while identified V-slot CAD-library material remains under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
@@ -576,7 +576,7 @@
 <p>The third is <strong>scope discipline</strong>. This repository covers a motion-system reference. Pump, mixer, hopper, hose-management, material-chemistry, structural-use, and professional power/control design are outside its public scope. <a href="https://cemforge.ai">CEMFORGE</a> is separate early-stage materials-evidence and decision support, while <a href="https://open3dcp.org">Open3DCP</a> is a draft record schema, not a supplied dataset or ratified standard.</p>
 <p>The design exclusions list is unusually explicit and worth reading verbatim:</p>
 <ul>
-<li><strong>NO mechanical limit switches or endstops</strong> in the reference motion-system BOM. The only endstops in the BOM are DIN-rail end-stop clamps for the electrical panel.</li>
+<li><strong>Mechanical limit switches or endstops are absent from the reference motion-system BOM.</strong> That omission does not establish that StallGuard is sufficient or exclude sensing required by qualified controls review. DIN-rail end-stop clamps are panel hardware, not motion sensors.</li>
 <li><strong>NO leveling feet</strong>. The reference frame omits mechanical M16 leveling feet. Build-plate level and ground-height compensation are separate from the Z home datum.</li>
 <li><strong>NO external reinforcement on the X-gantry beam</strong>. The X-carriage is two-sided (V-wheels on both top and bottom of the gantry exterior), so any external bracket on the gantry faces would block carriage travel. All reinforcement must be internal to the C-channel.</li>
 <li><strong>NO HEPA filter, carbon fiber stiffeners, or LED enclosure lights</strong> on the canonical build. These are downstream user choices.</li>
@@ -593,7 +593,7 @@
 <p>Every axis rides on <strong>polycarbonate V-wheels</strong>. X and Y are driven by <strong>GT2 belts</strong>: a 10 mm loop on each Y rail, and a single fixed 6 mm strand in the X beam's top V-slot that the X carriage's pinion drive rolls along. The Z-axis is driven by <strong>Tr8×2 lead screws</strong>, one per post.</p>
 <p>V-wheels engage the V-groove on the narrow face of each extrusion at a specified engagement depth. This depth is encoded as a hard invariant in the validation harness; any geometry that drops the wheel out of engagement fails CI before the STEP file lands.</p>
 <h3 id="steppers-nema23-sensorless-homing">Steppers: NEMA23, sensorless homing</h3>
-<p>The motion system uses <strong>NEMA23 motors</strong> with heavy-duty shafts: one X, two Y for anti-racking, and four Z for self-tramming. Material pumping is a separate, related project and is not part of the motion system.</p>
+<p>The motion system uses <strong>NEMA23 motors</strong> with heavy-duty shafts: one X, two Y for anti-racking, and four independent Z drives. Independent StallGuard stops do not measure corner heights or establish coplanarity. Gantry geometry, alignment and homing repeatability require measured evidence. Material pumping is a separate, related project and is not part of the motion system.</p>
 <p>Z-axis motors sit on top of each post, body above and shaft pointing down, and turn a Tr8×2 lead screw (8 mm diameter, 2 mm lead) through an 8 mm coupler. Each motor stands in a printed mount on the post top. A lock collar and a thrust bearing on each side of the mount's floor carry the gantry weight and the homing thrust, so the motor only supplies torque, and a 608 bearing in a printed holder centers the bottom of the screw. The screw runs inside the post's C-channel, 6 mm in from its open face, and a nut block on the carriage plate rides it. The 2 mm lead was chosen to resist back-driving. Power-off holding has not been verified for the installed gantry. See the <a href="#z-homing-hold">Z-homing commissioning hold</a>.</p>
 <h3 id="controller-btt-kraken-klipper-pi-5">Controller: BTT Kraken, Klipper, Pi 5</h3>
 <p>The reference mainboard is a <strong>BTT Kraken</strong>. BIGTREETECH lists eight onboard TMC2160 drivers for the <a href="https://github.com/bigtreetech/docs/blob/master/docs/Kraken.md">Kraken V1.0</a>. The host runs Klipper on a Raspberry Pi 5 with a touchscreen. The firmware repository lives at <a href="https://github.com/sunnyday-technologies/M3-CRETE-FIRMWARE">M3-CRETE-FIRMWARE</a> for kinematic profiles and stepper configuration.</p>
@@ -608,7 +608,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Configured design envelope (not physically verified)</td>
+<td>Nominal design envelope (not measured usable travel)</td>
 <td>1000 × 1000 × 1000 mm</td>
 <td>X 2 m × Y 1 m × Z 1 m (2 m³ nominal)</td>
 </tr>
@@ -629,7 +629,7 @@
 </tr>
 <tr>
 <td>Stepper architecture</td>
-<td>Quad-Z self-tramming, dual-Y anti-racking</td>
+<td>Four independent Z drives, dual-Y anti-racking</td>
 <td>Same</td>
 </tr>
 <tr>
