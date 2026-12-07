@@ -536,7 +536,137 @@
 </style>
   <link rel="stylesheet" href="/assets/sdt/sdt-dark.css" />
   <script src="/assets/sdt/sdt-bg.js" defer></script>
-</head>
+<style>aside:has(> #sd-measurement-settings){position:relative;z-index:20;display:block;clear:both;padding:.75rem;text-align:center;isolation:isolate}
+#sd-measurement-settings{position:relative;z-index:1;touch-action:manipulation}
+#sd-measurement-settings,#sd-measurement-dialog button{font:inherit;cursor:pointer;border:1px solid #536468;border-radius:.35rem;padding:.45rem .8rem;background:#fff;color:#182729}
+#sd-measurement-dialog{box-sizing:border-box;width:min(32rem,92vw);max-height:85vh;overflow:auto;margin:auto;padding:1.4rem;border:1px solid #667575;border-radius:.6rem;background:#fff;color:#182729;font:16px/1.45 system-ui;text-align:left}
+#sd-measurement-dialog::backdrop{background:#10242599}
+#sd-measurement-dialog h2{font:600 1.4rem/1.25 system-ui;color:inherit;margin:0 0 .8rem}
+#sd-measurement-dialog p{color:inherit;font:inherit;margin:.5em 0 1em}
+#sd-measurement-dialog label{display:block;color:inherit;font-weight:600}
+#sd-measurement-dialog input{appearance:auto;width:auto;height:auto;margin:0 .3em 0 0}
+#sd-measurement-dialog div{display:flex;gap:.5rem;flex-wrap:wrap}</style><script data-measurement="{&quot;rum&quot;:{&quot;src&quot;:&quot;https://static.cloudflareinsights.com/beacon.min.js&quot;,&quot;config&quot;:{&quot;token&quot;:&quot;ab257c800ac14c16a925da98c54f68f2&quot;}},&quot;automatic&quot;:false,&quot;activity&quot;:&quot;&quot;}">/* Runs synchronously before any optional measurement script. */
+(() => {
+  'use strict';
+  const tag = document.currentScript;
+  if (!tag || window.SunnydayMeasurement) return;
+  const cfg = JSON.parse(tag.dataset.measurement);
+  const key = '__Host-sunnyday_measurement';
+  const signal = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  function choice() {
+    try { return document.cookie.split('; ').find(entry => entry.startsWith(key + '='))?.slice(key.length + 1) || ''; }
+    catch { return ''; }
+  }
+  function allows(group) {
+    if (signal()) return false;
+    const value = choice();
+    return /^v1\.[01][01]$/.test(value) && value[group === 'performance' ? 3 : 4] === '1';
+  }
+  let rumStarted = false, clicksStarted = false, reloading = false;
+  const api = {allows, open: () => { document.getElementById('sd-measurement-dialog')?.showModal(); refresh(); }};
+  Object.defineProperty(window, 'SunnydayMeasurement', {value:Object.freeze(api)});
+  // The provider can flush on visibilitychange and navigation, even after its script element is removed.
+  // Check the current host preference synchronously, including when another tab changes it.
+  function permitted(input) {
+    let url;
+    try { url = new URL(input instanceof Request ? input.url : input, location.href); } catch { return true; }
+    if ((url.origin === location.origin && /^\/cdn-cgi\/rum\/?$/.test(url.pathname)) ||
+        url.hostname === 'cloudflareinsights.com') return allows('performance');
+    if ((url.origin === location.origin && ['/_e','/api/logimix-map/event'].includes(url.pathname)) ||
+        (url.hostname === 'telemetry.paramat3d.com' && url.pathname === '/e')) return allows('activity');
+    return true;
+  }
+  if (navigator.sendBeacon) {
+    const original = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = (url, data) => permitted(url) ? original(url, data) : false;
+  }
+  const fetchOriginal = window.fetch.bind(window);
+  window.fetch = (input, init) => permitted(input) ? fetchOriginal(input, init) : Promise.resolve(new Response(null,{status:204}));
+  const targets = new WeakMap(), open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+    targets.set(this, url);
+    return open.call(this,method,url,...rest);
+  };
+  XMLHttpRequest.prototype.send = function(...args) {
+    if (permitted(targets.get(this))) return send.apply(this,args);
+    this.abort();
+  };
+  function activate() {
+    const instrumented = cfg.automatic || document.querySelector('meta[name="sd-performance-client"]');
+    if (cfg.rum && instrumented && allows('performance') && !rumStarted && !reloading) {
+      rumStarted = true;
+      const script = document.createElement('script');
+      script.src = cfg.rum.src;
+      script.setAttribute('data-cf-beacon',JSON.stringify(cfg.rum.config));
+      if (cfg.rum.integrity) { script.integrity = cfg.rum.integrity; script.crossOrigin = 'anonymous'; }
+      script.type = 'module';
+      document.head.appendChild(script);
+    }
+    if (allows('activity') && !clicksStarted && document.querySelector('meta[name="sd-click-client"]')) {
+      clicksStarted = true;
+      const script = document.createElement('script');
+      script.src = '/_e/beacon.js';
+      document.head.appendChild(script);
+    }
+  }
+  let dialog, perf, activity, status, opener, channel;
+  try { channel = new BroadcastChannel('sunnyday-measurement-v1'); } catch {}
+  function refresh() {
+    if (!dialog) return;
+    perf.checked = allows('performance');
+    activity.checked = allows('activity');
+    perf.disabled = activity.disabled = signal();
+    status.textContent = signal() ? 'Your browser privacy signal keeps measurement off.' :
+      'Performance: ' + (perf.checked ? 'on' : 'off') + (cfg.activity ? '. Activity counts: ' + (activity.checked ? 'on' : 'off') : '') + '.';
+  }
+  function sync() {
+    refresh();
+    window.dispatchEvent(new Event('sunnyday-measurement-change'));
+    if (rumStarted && !allows('performance') && !reloading) {
+      reloading = true;
+      location.reload();
+      return;
+    }
+    activate();
+  }
+  function save(p, a) {
+    const value = 'v1.' + (p && !signal() ? '1':'0') + (a && cfg.activity && !signal() ? '1':'0');
+    try { document.cookie = key+'='+value+'; Path=/; Max-Age=15552000; Secure; SameSite=Lax'; } catch {}
+    if (choice() !== value) { refresh(); status.textContent = 'Your browser could not save this choice. Check its site-data settings.'; return; }
+    dialog.close();
+    channel?.postMessage('changed');
+    sync();
+  }
+  channel?.addEventListener('message',sync);
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('focus',sync);
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) sync(); });
+  function mount() {
+    if (dialog || !document.body) return;
+    const el = (type, text) => { const n=document.createElement(type); if (text) n.textContent=text; return n; };
+    const button = (text, action) => { const b=el('button',text); b.type='button'; b.addEventListener('click',action); return b; };
+    opener = button('Measurement settings',api.open);
+    opener.id = 'sd-measurement-settings';
+    const footer = el('aside'); footer.setAttribute('aria-label','Privacy choices'); footer.append(opener);
+    dialog = el('dialog'); dialog.id = 'sd-measurement-dialog';
+    const title = el('h2','Optional measurement'); title.id='sd-measurement-title';
+    dialog.setAttribute('aria-labelledby',title.id);
+    const check = (text) => { const label=el('label'), input=el('input'); input.type='checkbox'; label.append(input,document.createTextNode(' '+text)); return [label,input]; };
+    const [perfLabel,p] = check('Website performance'); perf=p;
+    const [activityLabel,a] = check('Activity counts'); activity=a;
+    dialog.append(title,el('p','You can use this site with measurement off. A first-party preference cookie remembers your choices on this hostname for up to 180 days. Change them here at any time.'),perfLabel,
+      el('p','Cloudflare Web Analytics measures page visits and loading performance for Sunnyday. Reports are available for up to six months. Turning performance off reloads this page to stop its measurement code.'));
+    if (cfg.activity) dialog.append(activityLabel,el('p',cfg.activity));
+    status=el('p'); status.setAttribute('role','status'); dialog.append(status);
+    const actions=el('div');
+    actions.append(button('Allow all',()=>save(true,true)),button('Decline all',()=>save(false,false)),button('Save choices',()=>save(perf.checked,activity.checked)),button('Close',()=>dialog.close()));
+    dialog.append(actions); footer.append(dialog);
+    if (['open3dpp.org','datapacks.cemforge.ai'].includes(location.hostname.replace(/^www\./,''))) document.body.prepend(footer);
+    else document.body.append(footer);
+    refresh(); activate();
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount,{once:true}); else mount();
+})();</script></head>
 <body>
 
 <header>
