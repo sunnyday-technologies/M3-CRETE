@@ -12,21 +12,24 @@ const BOM_CONFIG = {
 
   // Display settings
   PROJECT_TITLE: 'Concrete 3D Printer BOM',
-  PROJECT_SUBTITLE: 'Open-Source Hardware | Quad-Z Self-Tramming | Dual-Y Belt-Pinion',
+  PROJECT_SUBTITLE: 'Open hardware | Four lead-screw Z drives | Dual-Y belt drive',
 
   BUILD_SPECS: {
-    'Build Volume': '2000 x 1000 x 1000mm (2 m³)',
-    'Form Factor': 'Modular Splice — Pallet-Shippable (48 x 40 in)',
-    'Frame': 'C-beam 40x80 1m (single SKU, dust-resistant)',
+    'Nominal design envelope': '2000 x 1000 x 1000mm (2 m³)',
+    'Form Factor': 'Modular spliced frame',
+    'Frame': '4080 C-Beam, 1000 mm stock',
     'Motion': 'Belts (X/Y) + Lead Screws (Z) + V-Wheels',
-    'Z Config': '4x Tr8x2 Lead Screw (Auto-Tram)',
+    'Z Config': 'StallGuard-assisted Z leveling by design · commissioning on hold',
     'Controller': 'BTT Kraken + RPi 5',
-    'Motors': 'NEMA23 8mm Shaft (StallGuard)',
+    'Motors': 'NEMA23, 8 mm nominal shaft',
     'Sourcing': 'Primarily US Suppliers',
     'Variants': 'M3-1 (1m\u00B3) \u2190 M3-2 (2m\u00B3, default)'
   },
 
-  // Category display order (must match category names in the database)
+  // Older v2.20.0 snapshots predate category_labels. Keep their display neutral too.
+  CATEGORY_LABELS: { 'Quad Z-Axis System (Self-Tramming)': 'Quad Z-Axis System' },
+
+  // Stable category and export keys. data.json supplies the visible labels.
   CATEGORY_ORDER: [
     'Frame & Structure - Aluminum Extrusions',
     'Frame Hardware & Brackets',

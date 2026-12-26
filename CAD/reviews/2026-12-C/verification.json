@@ -1,0 +1,384 @@
+{
+  "assembly_sha256": "5d47e7a30f8de56bfd48f221d8add15aa5c191b45dbb1ae017f6df1c7575cba7",
+  "boxed_sha256": "a3358c179cd3a8ab1e4bc9fb3eaade757556e6547403082d8a6a42a8b9c69556",
+  "r2_sha256": "07c2f9bd17dae59e7227500572d690f7756a3b0efd16de308b3ba478f2fd8471",
+  "candidate_step_sha256": "524f644100c353dba90e59592c2ffbe3ddd943c9e3e1c9a17e91a17f4e115c85",
+  "candidate_stl_sha256": "b3d1128bb158ec8042c4949d1bb926a97e9c51a352cf6178bcb8cca8b524a25b",
+  "review_assembly_sha256": "68715a6002c0f832de673fa6b42b11dccd3a5b01b827331ca4ed9d4ab2054f8d",
+  "upper_body_difference_mm3": 0,
+  "below_floor_difference_mm3": 0,
+  "full_tab_cylinder_axes_xz": [
+    [
+      -30.0,
+      -30.0
+    ],
+    [
+      -30.0,
+      -10.0
+    ],
+    [
+      -10.0,
+      -10.0
+    ],
+    [
+      10.0,
+      -10.0
+    ],
+    [
+      30.0,
+      -30.0
+    ],
+    [
+      30.0,
+      -10.0
+    ]
+  ],
+  "volume_mm3": 99578.28932767315,
+  "review_assembly_occurrences": 42,
+  "corner_results": {
+    "FL": {
+      "rejected_R2_rail_mm3": 3359.268911829199,
+      "total_other_occurrences": 157,
+      "broad_phase_exact": 10,
+      "other_bounds_disjoint": 147,
+      "pairs": {
+        "cbeam_Xtop_0": {
+          "common_mm3": 0,
+          "gap_mm": 2.842170943040401e-14
+        },
+        "cbeam_Yflat_1": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "cbeam_Zpost_16": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "motor_z_FL": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "coupler_envelope_FL": {
+          "common_mm3": 0,
+          "gap_mm": 9.76754826862917
+        },
+        "collar_upper_FL": {
+          "common_mm3": 0,
+          "gap_mm": 5.0499999999999545
+        },
+        "thrust_envelope_upper_FL": {
+          "common_mm3": 0,
+          "gap_mm": 0.049999999999954525
+        },
+        "thrust_envelope_lower_FL": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "collar_lower_FL": {
+          "common_mm3": 0,
+          "gap_mm": 5.000000200000045
+        },
+        "leadscrew_FL": {
+          "common_mm3": 0,
+          "gap_mm": 2.0000000000000284
+        }
+      },
+      "port_witness_x_z_tab_mm3_rail_mm3": [
+        [
+          -30,
+          -10,
+          0,
+          0
+        ],
+        [
+          -10,
+          -10,
+          0,
+          0
+        ],
+        [
+          10,
+          -10,
+          0,
+          0
+        ],
+        [
+          30,
+          -10,
+          0,
+          0
+        ],
+        [
+          -30,
+          -30,
+          0,
+          0
+        ],
+        [
+          30,
+          -30,
+          0,
+          0
+        ]
+      ]
+    },
+    "FR": {
+      "rejected_R2_rail_mm3": 3359.26891190103,
+      "total_other_occurrences": 157,
+      "broad_phase_exact": 10,
+      "other_bounds_disjoint": 147,
+      "pairs": {
+        "cbeam_Zpost_4": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "cbeam_Xtop_9": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "cbeam_Yflat_11": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "motor_z_FR": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "coupler_envelope_FR": {
+          "common_mm3": 0,
+          "gap_mm": 9.76754826862932
+        },
+        "collar_upper_FR": {
+          "common_mm3": 0,
+          "gap_mm": 5.0499999999999545
+        },
+        "thrust_envelope_upper_FR": {
+          "common_mm3": 0,
+          "gap_mm": 0.049999999999954525
+        },
+        "thrust_envelope_lower_FR": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "collar_lower_FR": {
+          "common_mm3": 0,
+          "gap_mm": 5.000000200000045
+        },
+        "leadscrew_FR": {
+          "common_mm3": 0,
+          "gap_mm": 2.0
+        }
+      },
+      "port_witness_x_z_tab_mm3_rail_mm3": [
+        [
+          -30,
+          -10,
+          0,
+          0
+        ],
+        [
+          -10,
+          -10,
+          0,
+          0
+        ],
+        [
+          10,
+          -10,
+          0,
+          0
+        ],
+        [
+          30,
+          -10,
+          0,
+          0
+        ],
+        [
+          -30,
+          -30,
+          0,
+          0
+        ],
+        [
+          30,
+          -30,
+          0,
+          0
+        ]
+      ]
+    },
+    "RL": {
+      "rejected_R2_rail_mm3": 3359.2689118303933,
+      "total_other_occurrences": 157,
+      "broad_phase_exact": 10,
+      "other_bounds_disjoint": 147,
+      "pairs": {
+        "cbeam_Yflat_1": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "cbeam_Xtop_2": {
+          "common_mm3": 0,
+          "gap_mm": 2.842170943040401e-14
+        },
+        "cbeam_Zpost_3": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "motor_z_RL": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "coupler_envelope_RL": {
+          "common_mm3": 0,
+          "gap_mm": 9.76754826862911
+        },
+        "collar_upper_RL": {
+          "common_mm3": 0,
+          "gap_mm": 5.0499999999999545
+        },
+        "thrust_envelope_upper_RL": {
+          "common_mm3": 0,
+          "gap_mm": 0.049999999999954525
+        },
+        "thrust_envelope_lower_RL": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "collar_lower_RL": {
+          "common_mm3": 0,
+          "gap_mm": 5.000000200000045
+        },
+        "leadscrew_RL": {
+          "common_mm3": 0,
+          "gap_mm": 1.999999999999968
+        }
+      },
+      "port_witness_x_z_tab_mm3_rail_mm3": [
+        [
+          -30,
+          -10,
+          0,
+          0
+        ],
+        [
+          -10,
+          -10,
+          0,
+          0
+        ],
+        [
+          10,
+          -10,
+          0,
+          0
+        ],
+        [
+          30,
+          -10,
+          0,
+          0
+        ],
+        [
+          -30,
+          -30,
+          0,
+          0
+        ],
+        [
+          30,
+          -30,
+          0,
+          0
+        ]
+      ]
+    },
+    "RR": {
+      "rejected_R2_rail_mm3": 3359.2689118996545,
+      "total_other_occurrences": 157,
+      "broad_phase_exact": 10,
+      "other_bounds_disjoint": 147,
+      "pairs": {
+        "cbeam_Xtop_10": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "cbeam_Yflat_11": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "cbeam_Zpost_15": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "motor_z_RR": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "coupler_envelope_RR": {
+          "common_mm3": 0,
+          "gap_mm": 9.76754826862932
+        },
+        "collar_upper_RR": {
+          "common_mm3": 0,
+          "gap_mm": 5.0499999999999545
+        },
+        "thrust_envelope_upper_RR": {
+          "common_mm3": 0,
+          "gap_mm": 0.049999999999954525
+        },
+        "thrust_envelope_lower_RR": {
+          "common_mm3": 0,
+          "gap_mm": 0.0
+        },
+        "collar_lower_RR": {
+          "common_mm3": 0,
+          "gap_mm": 5.000000200000045
+        },
+        "leadscrew_RR": {
+          "common_mm3": 0,
+          "gap_mm": 2.0
+        }
+      },
+      "port_witness_x_z_tab_mm3_rail_mm3": [
+        [
+          -30,
+          -10,
+          0,
+          0
+        ],
+        [
+          -10,
+          -10,
+          0,
+          0
+        ],
+        [
+          10,
+          -10,
+          0,
+          0
+        ],
+        [
+          30,
+          -10,
+          0,
+          0
+        ],
+        [
+          -30,
+          -30,
+          0,
+          0
+        ],
+        [
+          30,
+          -30,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

@@ -34,7 +34,8 @@ On top of the baseline this script:
   - adds a lead-screw stack on every Z post (BOM v2.9.0, owner decisions
     2026-10-11/12):
       motor mount  id 24  CAD/Custom/Z_NEMA23_Leadscrew_Motor_Mount_M3-2.step
-                          (derived from the GrokBot mount, see
+                          (older boxed assembly revision; standalone R2 has a different tab;
+                           derived from the GrokBot mount, see
                           derive_z_motor_mount.py)
       motor        id 19  baseline NEMA23, turned shaft-down
       coupler      id 88  envelope

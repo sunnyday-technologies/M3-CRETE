@@ -1,8 +1,9 @@
 item,qty,dims_mm,material,role
-C-beam 4080 1m extrusion,17,40 x 80 x 1000,Aluminum,"All frame members (Z-post, X-rail, Y-rail, mid braces)"
+C-beam 4080 1m extrusion,17,40 x 80 x 1000,Aluminum,"Released primary members: 4 Z posts, 5 static Y members, 2 moving Y rails, 4 top X segments and 2 X-gantry segments"
+Internal 2040 splice insert,3,20 x 40 x 1000,Aluminum,One per spliced X member (BOM item 65)
 Printed Z motor mount / Y-spacer,0,80 x 97 x 4,PETG / CCF,"id 75 plate, dropped (BOM v2.13.0): Y motors bolt straight to the C-beam face (owner, 2026-10-12)"
 Printed Z-post bottom plate,4,80 x 100 x 6,PETG / CCF,Spacer between Z-post and bottom Y rail; the bottom holder rests on it
-Printed Z motor mount (lead screw),4,80 x 68 x 86.5,PETG / CCF,Z motor shaft-down on the post top; collars + thrust bearings on its floor
+Printed Z motor mount (lead screw),4,80 x 68 x 86.5,PETG / CCF,Older boxed mount in the released STEP. BOM item 24 also links the standalone R2 pair.
 Printed Z bottom holder / hard stop,4,34 x 28 x 45,PETG / CF-Nylon,608ZZ seat at the screw bottom; top face is the Z hard stop
 Tr8x2 lead screw 1000 mm,4,8 x 1000,Stainless,"Z drive, one per post"
 Tr8x2 nut block,4,34 x 20 x 12,POM / brass,"On each Z carriage plate, inside the post channel"
@@ -18,7 +19,8 @@ V-wheel (XL solid polycarbonate),32,24 x 11,Polycarbonate / steel,Gantry running
 GT2 timing pulley,3,20T 8mm bore,Aluminum,Drive pulleys: 2 Y (10 mm belts) + 1 X (6 mm belt)
 Smooth idler pulley,2,18 x 14.2,Aluminum,"Y belt return idlers, 20T toothless for the 10 mm belt"
 Printed Y idler plate,2,36 x 34 x 3,PETG / CCF,"id 66, on the Y-rail channel floor under each idler: 2 M5 into floor-slot T-nuts, M5 axle hole"
-Z-corner gantry plate,8,127 x 88 x 3,Aluminum,Gantry plates: 4 Z carriage + 2 Y gantry + 2 X carriage
-Belt clamp / belt run,39,GT2 10mm (Y) / 6mm (X),Fiber-reinforced rubber,Y: a 2 m loop per rail (10 mm); X: one 2 m fixed strand (6 mm)
+Gantry plate,8,127 x 88 x 3,Aluminum,Gantry plates: 4 Z carriage + 2 Y gantry + 2 X carriage
+Belt segments,4,as modeled,Belt,Modeled belt segments. See BOM items 10 and 15 for purchasing lengths.
+Unclassified occurrences,32,varies,unspecified,"Count of remaining unclassified shapes, including hardware."
 Center-spreader 6mm shim,2,80 x 6 x 40,Aluminum / steel,Spacer between flat C-beam end and Z-post
 4080 corner connector plate (L/T),0,80 x 80 x 5,Steel,5-hole bracket at every perpendicular C-beam joint

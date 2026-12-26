@@ -1,0 +1,68 @@
+{
+  "selected": "C",
+  "scope": "Private full-assembly static CAD review",
+  "source_release_sha256": "5d47e7a30f8de56bfd48f221d8add15aa5c191b45dbb1ae017f6df1c7575cba7",
+  "selected_part_sha256": "524f644100c353dba90e59592c2ffbe3ddd943c9e3e1c9a17e91a17f4e115c85",
+  "verified_corner_step_sha256": "68715a6002c0f832de673fa6b42b11dccd3a5b01b827331ca4ed9d4ab2054f8d",
+  "full_step_sha256": "48a2f81e11c04ea2e3c25d4697a8c1fc68f7b36865e060cc05ee6f3c5f239eed",
+  "occurrences": 158,
+  "wheels": 32,
+  "replacements": [
+    "zmount_FL",
+    "zmount_FR",
+    "zmount_RL",
+    "zmount_RR"
+  ],
+  "other_occurrences_compared": 154,
+  "max_vertex_error_mm": 0.0,
+  "exact_overlap_mm3": {
+    "FL": {
+      "cbeam_Xtop_0": 0,
+      "cbeam_Yflat_1": 0,
+      "cbeam_Zpost_16": 0,
+      "collar_lower_FL": 0,
+      "collar_upper_FL": 0,
+      "coupler_envelope_FL": 0,
+      "leadscrew_FL": 0,
+      "motor_z_FL": 0,
+      "thrust_envelope_lower_FL": 0,
+      "thrust_envelope_upper_FL": 0
+    },
+    "FR": {
+      "cbeam_Xtop_9": 0,
+      "cbeam_Yflat_11": 0,
+      "cbeam_Zpost_4": 0,
+      "collar_lower_FR": 0,
+      "collar_upper_FR": 0,
+      "coupler_envelope_FR": 0,
+      "leadscrew_FR": 0,
+      "motor_z_FR": 0,
+      "thrust_envelope_lower_FR": 0,
+      "thrust_envelope_upper_FR": 0
+    },
+    "RL": {
+      "cbeam_Xtop_2": 0,
+      "cbeam_Yflat_1": 0,
+      "cbeam_Zpost_3": 0,
+      "collar_lower_RL": 0,
+      "collar_upper_RL": 0,
+      "coupler_envelope_RL": 0,
+      "leadscrew_RL": 0,
+      "motor_z_RL": 0,
+      "thrust_envelope_lower_RL": 0,
+      "thrust_envelope_upper_RL": 0
+    },
+    "RR": {
+      "cbeam_Xtop_10": 0,
+      "cbeam_Yflat_11": 0,
+      "cbeam_Zpost_15": 0,
+      "collar_lower_RR": 0,
+      "collar_upper_RR": 0,
+      "coupler_envelope_RR": 0,
+      "leadscrew_RR": 0,
+      "motor_z_RR": 0,
+      "thrust_envelope_lower_RR": 0,
+      "thrust_envelope_upper_RR": 0
+    }
+  }
+}

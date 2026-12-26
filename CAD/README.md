@@ -11,7 +11,8 @@ envelopes using CadQuery + Python.
 occurrences and 32 wheels (BOM v2.20.0, 2026-10-22). The full STEP and assembly
 renders retain the older boxed Z motor mounts. The separate open-access R2 mount
 now has a matching STEP/STL pair; see [mount revision notes](Z_MOTOR_MOUNT_REVISIONS.md).
-Its assembly placement, physical fit and load capacity remain unqualified.
+The [candidate C review assembly](reviews/2026-12-C/README.md) uses the open body with the compatible tab on all four posts.
+See the [four-corner placement findings and build status](../docs/m3-2-design-status.md) before selecting a mount for a frame. Physical fit and load capacity remain unqualified.
 
 ### Source of Truth: `m3_2_assembly.py`
 
@@ -71,7 +72,7 @@ python CAD/derive_z_motor_mount.py  # Custom/Z_NEMA23_Leadscrew_Motor_Mount_M3-2
 python CAD/z_bottom_holder.py       # Custom/Z_Bottom_Bearing_Holder_M3-2.step + .stl
 python CAD/m3_2_assembly.py         # Generates a new M3-2_Assembly_cbeam_candidate.step
 python CAD/self_check.py CAD/M3-2_Assembly_cbeam_candidate.step  # Check the saved candidate
-python CAD/z_travel.py              # Z carriage stroke -> firmware position_max
+python CAD/z_travel.py              # Modeled Z carriage stroke at the saved X/Y pose
 python CAD/test_step_compact.py      # Units, references, literals and topology regression tests
 python CAD/test_x_carriage_placement.py  # Authored identity/orientation placement guards
 python CAD/bom_generate.py          # bom_structural.csv, bom_hardware.csv, BOM_README.md

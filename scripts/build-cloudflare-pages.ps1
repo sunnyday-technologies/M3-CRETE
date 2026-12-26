@@ -379,9 +379,9 @@ $manifest = Get-Content -LiteralPath (Join-Path $Target ".well-known\mcp-manifes
 
 $requiredBomSummaries = @(
   @{
-    Name = "BOM metadata"
+    Name = "BOM structured metadata"
     Text = $bomPage
-    Pattern = "BOM v$([regex]::Escape($bomVersion)) contains $partCount entries across $categoryCount categories and $optionCount approved supplier options"
+    Pattern = "Version $([regex]::Escape($bomVersion)) contains $partCount entries across $categoryCount categories and $optionCount approved supplier options"
   },
   @{
     Name = "BOM no-JS fallback"

@@ -54,6 +54,38 @@ async function viewer(input = data) {
     };
 }
 
+test('leveling intent is visible while Z category keys and purchasing quantities remain stable', async () => {
+    const v = await viewer();
+    const legacy = data.parts.find(p => p.id === 19).category;
+    const label = data.category_labels[legacy];
+    assert.equal(label, 'Quad Z-Axis System');
+    assert.match(v.panel('bomContent').innerHTML, /<h2>Quad Z-Axis System<\/h2>/);
+    assert.match(v.panel('specsBar').innerHTML, /StallGuard-assisted Z leveling by design · commissioning on hold/);
+    const output = JSON.parse((await v.exported('exportJSON')).text);
+    const group = output.categories.find(c => c.name === legacy);
+    assert.equal(group.display_name, label);
+    const older = structuredClone(data);
+    delete older.category_labels;
+    const cached = await viewer(older);
+    assert.match(cached.panel('bomContent').innerHTML, /<h2>Quad Z-Axis System<\/h2>/);
+    assert.equal(group.parts.length, data.parts.filter(p => p.category === legacy).length);
+    const mount = data.parts.find(p => p.id === 24);
+    assert.equal(mount.qty, 4);
+    const motor = data.parts.find(p => p.id === 19);
+    assert.match(motor.description, /bottom stop/i);
+    assert.doesNotMatch(motor.description, /Z_TILT_ADJUST/);
+    for (const file of ['README.md', 'build-guide/index.html', 'docs/z-commissioning-hold.md']) {
+        const copy = readFileSync(new URL(file, root), 'utf8');
+        assert.match(copy, /StallGuard-assisted Z leveling/);
+        assert.match(copy, /four aligned bottom stops/i);
+        assert.match(copy, /commissioning (?:is |remains )?(?:\*\*)?on hold|commissioning hold/i);
+    }
+    for (const ext of ['step','stl']) {
+        const path = new URL(data.reference_assembly['new_mount_' + ext + '_url']).pathname.split('/').pop();
+        assert.ok(readFileSync(new URL('README.md', root),'utf8').includes('CAD/Custom/' + path));
+    }
+});
+
 function csvRows(text) {
     const rows = []; let row = [], cell = '', quoted = false;
     for (let i = 0; i < text.length; i++) {

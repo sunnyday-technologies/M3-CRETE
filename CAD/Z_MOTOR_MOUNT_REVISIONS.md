@@ -2,7 +2,7 @@
 
 **Open-access R2** is an owner-approved standalone component with a matching
 STEP and STL exported directly from that STEP. The full M3-2 assembly retains
-its older boxed mounts; the R2 part has not been placed or qualified in it.
+its older boxed mounts. The December trial below evaluates the R2 placement separately.
 
 | File | Revision and scope |
 |---|---|
@@ -43,6 +43,10 @@ fastening, bearing/collar stack, coupler access and fabrication settings before
 using this component. The original STEP tab differs from the assembly variant;
 do not silently substitute R2 into the assembly.
 
+## December 26 assembly check
+
+At the four boxed mounts’ screw axes and floor heights, the R2 tab intersects a top Y member by 3,359.269 mm³ per corner. The corresponding boxed mount clears that member in the same comparison. This is a rejected placement in the October 22 assembly. The [offline replay](check_mount_interfaces.py) and [design status](../docs/m3-2-design-status.md) identify the inputs and review scope.
+
 ## File identity
 
 - R2 revision: `M3-Z-MOUNT-2026-10-22-R2`; released 2026-10-22.
@@ -54,3 +58,7 @@ do not silently substitute R2 into the assembly.
 The filename date is the release date. The [X-carriage review](X_CARRIAGE_REFERENCE_PLACEMENT.md)
 retains the assembly contact, fastening and motor/plate findings. No physical or
 whole-machine acceptance is established by this component release.
+
+## Separate frame-fit candidate C
+
+The selected review mount pairs the open R2 body with the boxed mount’s frame tab. The separate full STEP and four-corner interface STEP preserve the October assembly as the reference release. [Candidate geometry, downloads and verification](reviews/2026-12-C/README.md)
