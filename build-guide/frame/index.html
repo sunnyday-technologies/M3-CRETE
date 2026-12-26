@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <title>M3-CRETE Frame Assembly: Build the Concrete Printer Frame Step-by-Step (Beginner Guide)</title>
-  <meta name="description" content="Part 1 of the M3-CRETE build series. A plain-language, step-by-step guide to assembling the aluminum-extrusion frame of the M3-CRETE concrete 3D printer: base, Z-posts, top brace, spliced X-beam, V-wheels, gantry, belts, and squaring." />
-  <meta property="og:title" content="M3-CRETE Frame Assembly: Build the Concrete Printer Frame Step-by-Step" />
-  <meta property="og:description" content="Plain-language guide to assembling the M3-CRETE aluminum-extrusion frame: base, Z-posts, X-beam splice, V-wheels, gantry, belts, and squaring." />
+  <title>M3-CRETE Frame Assembly Reference for Qualified Teams</title>
+  <meta name="description" content="Review the experimental M3-CRETE frame, gantry and squaring steps. Z motion and homing commissioning remain on hold pending qualified controls review." />
+  <meta property="og:title" content="M3-CRETE Frame Assembly Reference for Qualified Teams" />
+  <meta property="og:description" content="Review the experimental M3-CRETE frame, gantry and squaring steps. Z motion and homing commissioning remain on hold pending qualified controls review." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://bom.m3-crete.com/build-guide/frame/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="M3-CRETE Frame Assembly: Step-by-Step" />
-  <meta name="twitter:description" content="Plain-language guide to assembling the M3-CRETE printer frame." />
+  <meta name="twitter:title" content="M3-CRETE Frame Assembly Reference for Qualified Teams" />
+  <meta name="twitter:description" content="Review the experimental M3-CRETE frame, gantry and squaring steps. Z motion and homing commissioning remain on hold pending qualified controls review." />
   <link rel="canonical" href="https://bom.m3-crete.com/build-guide/frame/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -98,8 +98,8 @@
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "How to assemble the M3-CRETE printer frame",
-    "description": "Step-by-step beginner guide to assembling the aluminum-extrusion frame of the M3-CRETE open-source concrete 3D printer: base, Z-posts, top brace, spliced X-beam, V-wheels, gantry, belts, and squaring.",
+    "name": "M3-CRETE Frame Assembly Reference for Qualified Teams",
+    "description": "Review the experimental M3-CRETE frame, gantry and squaring steps. Z motion and homing commissioning remain on hold pending qualified controls review.",
     "totalTime": "PT6H",
     "tool": [
       {"@type": "HowToTool", "name": "Hex / Allen key set"},
@@ -277,7 +277,7 @@
     <div class="meta-cards">
       <div class="meta-card"><div class="k">Part</div><div class="v">1 of 4</div></div>
       <div class="meta-card"><div class="k">Time</div><div class="v">A day</div></div>
-      <div class="meta-card"><div class="k">Difficulty</div><div class="v">Beginner</div></div>
+      <div class="meta-card"><div class="k">Difficulty</div><div class="v">Qualified teams</div></div>
       <div class="meta-card"><div class="k">Helpers</div><div class="v">2 people</div></div>
     </div>
 
@@ -303,7 +303,7 @@
       <li>The <strong>X-beam splice kit</strong> (an internal slot-link connector) plus three short V-slot bars.</li>
       <li><strong>Polycarbonate V-wheels</strong>, <strong>eccentric spacers</strong>, and <strong>gantry plates</strong>.</li>
       <li><strong>GT2 belts</strong>: 10 mm for Y (a 2 m loop on each Y rail) and 6 mm for X (one 2 m strand), plus two <strong>smooth idlers</strong> sized for the 10 mm Y belt (11.2 mm between the flanges).</li>
-      <li>Four <strong>Tr8×2 lead screws</strong> with <strong>nut blocks</strong>, <strong>8 mm couplers</strong>, eight <strong>lock collars</strong> and eight <strong>thrust bearings</strong>, four <strong>608 bearings</strong>, and the printed Z <strong>motor mounts</strong> and <strong>bottom holders</strong>.</li>
+      <li>Four <strong>Tr8×2 lead screws</strong> with <strong>nut blocks</strong>, <strong>8 mm couplers</strong>, eight <strong>lock collars</strong> and eight <strong>thrust bearings</strong>, four <strong>608 bearings</strong>, and the printed Z <strong>motor mounts</strong> and <strong>bottom holders</strong>. The full STEP shows the boxed mounts. Item 24 lists the standalone R2 STEP and matching STL. Review the tab and frame interface before fabrication.</li>
       <li>The seven motion <strong>NEMA23 motors</strong> and the <strong>3D-printed brackets / motor mounts</strong>.</li>
     </ul>
 
@@ -329,7 +329,7 @@
       <li><strong>One length of beam.</strong> Every main beam is cut to the same canonical length — no custom cuts. Check the BOM for the exact number.</li>
       <li><strong>Open channels face inward.</strong> The C-beams point their open side toward the center of the printer, so the belts and Z lead screws run inside, away from most concrete spray.</li>
       <li><strong>The long X-beam is two beams spliced in the middle.</strong> The join uses an internal connector that sits <em>below</em> the wheel path, plus bonded V-slot bars inside the channel. Nothing sticks out to block the wheels.</li>
-      <li><strong>Four Z motors, one lead screw each.</strong> Each corner has its own motor on top of its post turning a lead screw. Independent drives do not establish coplanarity or a validated software-tramming capability; both require qualified review and measured evidence.</li>
+      <li><strong>Four Z motors, one lead screw each.</strong> Each corner has its own motor on top of its post turning a lead screw. StallGuard-assisted Z leveling is designed to reference the four corners to aligned bottom stops. Stop height, repeatability and the gantry plane need measured evidence.</li>
       <li><strong>No leveling feet in the reference frame.</strong> Gantry alignment, the fixed Z home datum and future ground-height mapping are separate review topics; no implemented leveling capability is established here.</li>
     </ul>
 

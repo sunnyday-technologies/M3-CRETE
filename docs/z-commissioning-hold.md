@@ -16,7 +16,7 @@ software interlock; existing files can still command motion if used.
 ## Design intent and evidence limits
 
 The M3-2 design retains **bottom Z homing**, with no preliminary trip to the
-top. StallGuard motor-load sensing is the proposed home-detection method.
+top. **StallGuard-assisted Z leveling** references the gantry to the machine stops by design. The four aligned bottom stops define the intended reference plane. Each Z drive uses StallGuard motor-load sensing to detect when its corner reaches its stop.
 Whether it has adequate sensitivity and repeatability on the installed machine
 is unresolved; the reviewer must determine whether a separate or more sensitive
 homing probe is needed. A reference BOM without switches is not evidence that
@@ -33,7 +33,7 @@ additional sensing is unnecessary.
 The configuration evidence above is at M3-CRETE
 [`8fd1cc6`](https://github.com/sunnyday-technologies/M3-CRETE/blob/8fd1cc614f9e6c5746fef97081c7526c776ed25a/firmware/steppers.cfg)
 and M3-CRETE-FIRMWARE
-[`59233ed`](https://github.com/sunnyday-technologies/M3-CRETE-FIRMWARE/blob/59233edabe2e4e56a3da97588fcab22c79bb6278/klipper/printer.cfg).
+[`1df6d97`](https://github.com/sunnyday-technologies/M3-CRETE-FIRMWARE/blob/1df6d978152fc2101e054c47b66506864dcf3364/klipper/printer.cfg).
 Neither repository snapshot proves what is installed. Do not transfer nominal
 dimensions or historical CAD numbers into firmware limits. The reviewer must
 reconcile stroke, coordinate limits, offsets and clearances for the actual build.

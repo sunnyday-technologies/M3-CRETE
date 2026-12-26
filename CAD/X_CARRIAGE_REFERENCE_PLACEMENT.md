@@ -49,10 +49,12 @@ with the validated CADCLAW source for strict saved-artifact qualification.
 Historical files, purchasing BOM, and firmware defaults are unchanged. The
 earlier 154-part removal candidates and render attempts are superseded evidence.
 
+See the [December design status](../docs/m3-2-design-status.md) for the measured motor/plate intersection, wheel engagement and sampled travel findings.
+
 ## Review views
 
 These views use the exact reference STEP, including its older boxed Z motor
-mounts. The [newer open-access STL](Z_MOTOR_MOUNT_REVISIONS.md) is separate and
+mounts. The [standalone open-access R2 STEP/STL pair](Z_MOTOR_MOUNT_REVISIONS.md) is separate and
 is not shown in these assembly views. Lead screws are smooth rods without
 modeled threads. Reference approval does not establish fastening fit, preload,
 motor/plate clearance, or physical validation.

@@ -45,20 +45,20 @@ are documented in the [placement review](CAD/X_CARRIAGE_REFERENCE_PLACEMENT.md).
 See the [assembly ISO](CAD/renders/reference_full_assembly_iso.png) and
 [ghosted lead-screw view](CAD/renders/reference_leadscrew_ghosted_iso.png).
 
-The full STEP and renders still use the older boxed Z motor mounts. The
-[newer owner-supplied open-access STL](CAD/Custom/Z_NEMA23_Leadscrew_Motor_Mount_Open_Access_2026-10-22.stl)
-is a separate revision; a matching STEP, reviewed placement and physical fit
-are still needed. Read the [mount revision notes](CAD/Z_MOTOR_MOUNT_REVISIONS.md)
-before fabrication. [Customizable BOM v2.19](https://bom.m3-crete.com/bom/)
-links both revisions while preserving purchasing quantities and model defaults.
-Reference placement approval does not establish manufacturing or physical validation.
+The full STEP and renders show four older boxed Z mounts. BOM item 24 calls for four mounts and links the standalone [R2 STEP](CAD/Custom/Z_NEMA23_Leadscrew_Motor_Mount_Open_Access_2026-10-22_R2.step) and [matching STL](CAD/Custom/Z_NEMA23_Leadscrew_Motor_Mount_Open_Access_2026-10-22_R2.stl). R2 retains the original authored mounting tab. Its interface with the released frame requires review. See the [mount revisions](CAD/Z_MOTOR_MOUNT_REVISIONS.md) and the [74-entry BOM v2.20.0](https://bom.m3-crete.com/bom/).
+
+**StallGuard-assisted Z leveling.** The four aligned bottom stops define the intended reference plane. Each Z drive uses StallGuard motor-load sensing to detect when its corner reaches its stop. This references the gantry to the machine stops. Stop alignment, repeatable detection at all four corners and gantry alignment require independent measurement. Bed probing and ground-height mapping are separate. [Z commissioning remains on hold](docs/z-commissioning-hold.md).
+
+A [separate full assembly with the frame-fit C mount](CAD/reviews/2026-12-C/README.md) is available for design review. Its four mounts passed static clearance checks at the released pose.
+
+See the [M3-2 design and build status](docs/m3-2-design-status.md) for the outstanding interfaces and the evidence needed for a particular build.
 
 | Spec | Value |
 |------|-------|
 | **Open BOM component target** | Under $5,000 for public mechanical/low-voltage reference components where current commodity pricing and substitutions allow; professional electrical/power-control scope is excluded |
 | **Nominal design envelope** | Default M3-2 target: X 2000 × Y 1000 × Z 1000 mm. This is not measured travel or a verified working volume. |
 | **Usable travel** | Requires measurement, defined coordinate offsets, clearances and reviewed limits on the installed machine. External footprint and shipping configuration are also unverified here. |
-| **Printhead weight** | ~1.5 kg |
+| **Printhead weight target** | ~1.5 kg |
 | **License** | CERN-OHL-W-2.0 |
 
 ---

@@ -67,7 +67,7 @@ installed coordinate datum, nozzle offset and bounds remain review items.
 ## Bottom homing does not establish coplanarity
 
 **Bottom Z homing remains the design intent, with no preliminary trip to the
-top.** StallGuard motor-load sensing is the proposed home detector. Adequacy at
+top.** In the intended StallGuard-assisted Z leveling sequence, motor-load sensing identifies each corner reaching its bottom stop. The four aligned stops define the machine reference plane. The [separate Stage 1 reference](https://github.com/sunnyday-technologies/M3-CRETE-FIRMWARE/tree/1df6d978152fc2101e054c47b66506864dcf3364) has placeholder X/Y axes. Adequacy at
 all four installed corners is unverified, and a separate or more sensitive
 homing probe may be needed.
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Concrete 3D Printer — BOM Viewer</title>
+    <title>M3-2 Concrete Printer Bill of Materials | M3-CRETE</title>
 
     <!-- Machine-readable BOM data (agents, crawlers, non-JS clients) -->
     <link rel="alternate" type="application/json" href="/bom/data.json" title="M3-CRETE Bill of Materials (JSON)">
@@ -11,12 +11,12 @@
     <!-- BOM version, date and counts below are BOM_* placeholders that
          scripts/build-cloudflare-pages.ps1 fills from data.json. Preview the
          built copy in .cloudflare/pages/m3-crete, not this source file. -->
-    <meta name="description" content="Interactive reference Bill of Materials for the experimental M3-CRETE motion-system design. BOM v{{BOM_VERSION}} contains {{BOM_PARTS}} entries across {{BOM_CATEGORIES}} categories and {{BOM_OPTIONS}} approved supplier options; verify the JSON before use.">
+    <meta name="description" content="Browse the development parts list by category and revision. Review the matching CAD and commissioning limits before use.">
     <link rel="canonical" href="https://bom.m3-crete.com/bom/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bom.m3-crete.com/bom/" />
     <meta property="og:title" content="M3-CRETE Bill of Materials — Interactive BOM Viewer" />
-    <meta property="og:description" content="Interactive reference Bill of Materials for the experimental M3-CRETE motion-system design. BOM v{{BOM_VERSION}} contains {{BOM_PARTS}} entries across {{BOM_CATEGORIES}} categories and {{BOM_OPTIONS}} approved supplier options; verify the JSON before use." />
+    <meta property="og:description" content="Browse the development parts list by category and revision. Review the matching CAD and commissioning limits before use." />
     <meta property="og:image" content="https://bom.m3-crete.com/images/M3-CRETE_render.jpg" />
 
     <!-- Structured Data: JSON-LD -->
@@ -1233,7 +1233,7 @@
     <div class="model-selector" id="modelSelector"></div>
 
     <div class="safety-callout">
-        <strong>Qualified technical use only.</strong>
+        <strong>M3-2 bill of materials for qualified technical users. Check the revision against the CAD and <a href="/build-guide/validation/">Z-axis commissioning hold</a>.</strong>
         M3-CRETE is a development platform, not a casual hobby kit or finished certified printer.
         Electrical parts shown in this BOM are reference components, not AC mains wiring instructions.
         Any AC mains wiring, control-box integration, grounding, disconnects, emergency-stop power circuits,
@@ -1358,6 +1358,7 @@ const App = {
     bomGenerated: null,
     referenceAssembly: null,
     suppliersByPart: {},    // part_id -> [options]
+    categoryLabels: {},
     searchTerm: '',
     activeSuppliers: new Set(),   // multi-supplier selection
     activeModel: BOM_CONFIG.DEFAULT_MODEL || 'M3-2',
@@ -1396,6 +1397,7 @@ async function loadBOM() {
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const bom = await resp.json();
 
+        App.categoryLabels = { ...BOM_CONFIG.CATEGORY_LABELS, ...bom.category_labels };
         App.bomVersion = bom.version || null;
         App.bomGenerated = bom.generated || null;
         App.referenceAssembly = bom.reference_assembly || null;
@@ -1456,15 +1458,10 @@ function renderReferenceAssembly() {
 function renderSpecs() {
     const bar = document.getElementById('specsBar');
     const specs = { ...BOM_CONFIG.BUILD_SPECS };
-    // Override Build Volume based on active model
+    // Use the selected model's nominal dimensions.
     const model = BOM_CONFIG.MODEL_VARIANTS?.[App.activeModel];
     if (model?.volume) {
-        if (App.activeModel === 'M3-2') {
-            delete specs['Build Volume'];
-            specs['Nominal design envelope'] = 'X 2 m × Y 1 m × Z 1 m (2 m³)';
-        } else {
-            specs['Build Volume'] = model.volume;
-        }
+        specs['Nominal design envelope'] = model.volume;
     }
     // Remove Variants from spec chips (shown in model selector instead)
     delete specs['Variants'];
@@ -1613,7 +1610,7 @@ function renderBOM() {
 
         html += `<div class="category-section" data-category="${escAttr(cat)}">`;
         html += `<div class="category-header" onclick="toggleCategory(this)">
-            <h2>${escHtml(cat)}</h2>
+            <h2>${escHtml(App.categoryLabels[cat] || cat)}</h2>
             <div class="category-meta">
                 <span class="category-count">${parts.length} part${parts.length !== 1 ? 's' : ''}</span>
                 <span class="chevron">&#9660;</span>
@@ -1851,7 +1848,7 @@ function clearSupplierFilter() {
 function matchesSearch(part, term) {
     if (part.name.toLowerCase().includes(term)) return true;
     if (part.description && part.description.toLowerCase().includes(term)) return true;
-    if (part.category.toLowerCase().includes(term)) return true;
+    if (part.category.toLowerCase().includes(term) || App.categoryLabels[part.category]?.toLowerCase().includes(term)) return true;
     const opts = App.suppliersByPart[part.id] || [];
     return opts.some(o => o.supplier_name.toLowerCase().includes(term) || (o.notes || '').toLowerCase().includes(term));
 }
@@ -2107,6 +2104,7 @@ function exportJSON() {
         user_selections: hasUserChoices ? getUserChoiceSummary() : 'No selections made — use default suppliers and build methods.',
         categories: orderedCategories.map(cat => ({
             name: cat,
+            ...(App.categoryLabels[cat] && { display_name: App.categoryLabels[cat] }),
             parts: (grouped[cat] || []).map(part => {
                 const pd = getPartDisplay(part);
                 const options = (App.suppliersByPart[part.id] || []).filter(o => o.approved);
@@ -2221,7 +2219,7 @@ function renderCADLibrary() {
             <div class="cad-stat"><strong>${totalSteps}</strong><br>STEP sources</div>
         </div>
         <p style="font-size:12px;color:var(--text-secondary);margin-bottom:16px">
-            Download STEP files from each supplier to build the complete digital assembly.
+            These links identify supplier and component files. Check their revisions against the assembly STEP.
             Click <strong>Export Manifest</strong> to get a structured download checklist.
             ${partsWithoutCAD > 0 ? `<br><em>${partsWithoutCAD} parts still need CAD models — contributors can suggest STEP URLs via the supplier suggestion form.</em>` : ''}
         </p>
@@ -2229,7 +2227,7 @@ function renderCADLibrary() {
 
     orderedCategories.forEach(cat => {
         const items = grouped[cat];
-        html += `<div class="cad-category-group"><h3>${escHtml(cat)} (${items.length})</h3>`;
+        html += `<div class="cad-category-group"><h3>${escHtml(App.categoryLabels[cat] || cat)} (${items.length})</h3>`;
         items.forEach(({ part, stepOptions }) => {
             html += `<div class="cad-part-row">
                 <span class="cad-part-name">${escHtml(part.name)}</span>
@@ -2261,7 +2259,7 @@ function exportCADManifest() {
             'Download each STEP file from the source URL listed.',
             'Files from McMaster-Carr require a free account.',
             'Files marked as "Repo" are in the project GitHub repository.',
-            'Import all STEP files into your CAD assembly (Fusion 360, FreeCAD, SolidWorks, etc.).',
+            'Review each component against the matching assembly revision before placement.',
             'Parts without STEP files are listed separately — community contributions welcome.'
         ],
         parts_with_cad: [],

@@ -43,18 +43,17 @@ review.
 > the hold. Do not enable motion or alter runtime configuration as part of this
 > documentation work. Existing safety boundaries and Git approvals still apply.
 
-> **For the gate-verified assembly geometry (part family per interface, profiles,
-> orientation, tolerances), the authority is the CADCLAW spec + canon:
-> `../CADCLAW/docs/M3_FRAME_CANON.md` and `../CADCLAW/examples/m3_crete/`.** Some
-> lines in this section are dated/contradictory (e.g. "4080 Y-gantry rails" vs
-> "Y-axis: 2x 2080 rails"); when they disagree with the canon, the canon wins.
+> For the released M3-2, use `CAD/m3_2_assembly.py`, the October 22 STEP and
+> `bom/data.json`. CADCLAW's frame canon describes a separate benchmark with
+> different lower rails and carriage plate choices. Its 2080 lower static rails do
+> not describe the moving Y rails or the serialized October release. See `docs/m3-2-design-status.md`.
 
 - **Nominal design envelope:** X 2000 x Y 1000 x Z 1000 mm. Usable travel, toolhead clearances and coordinate limits require installed-machine measurement and qualified review; these dimensions are not firmware limits.
-- **Frame (2026-04-14 update):** **4080 C-Beam** primary structure (Z-posts, Y-gantry rails) + 2040 bracing. **ALL 1000mm standard lengths** — shipping-constrained, single-SKU procurement. C opening points **inward** toward the printer cube (belt path runs inside the C). Supersedes the 2080/2040 + 1200mm plan from 2026-04-07.
+- **Frame (2026-04-14 update):** **4080 C-Beam** primary structure. The release shows 17 lengths. Three modeled 2040 inserts bridge the X splices (item 65). **ALL 1000mm standard lengths** — shipping-constrained, single-SKU procurement. C opening points **inward** toward the printer cube (belt path runs inside the C). Supersedes the 2080/2040 + 1200mm plan from 2026-04-07.
 - **X-axis:** 2x 1000mm 4080 spliced = 2000mm nominal span, not verified usable travel. Each 2 m member (on M3-2: the 2 top X frame members + the X-gantry) is spliced with **one centered 1000mm 2040 insert** filling the C-channel, 500mm each side of the joint, anchored at each end by a small purchased or printed L-bracket into the C-beam's T-slot and the drilled hole in the 2040's end (bom/data.json ids 65, 85), **+ 4 straight-line slot connector bars** (id 5). Frame members take the bars in their top and bottom V-slots; the X-gantry takes them in its front and back slots, because the wheels run in its top and bottom slots and the X belt lies in its top slot (owner, 2026-10-13). Corner joints use T-plate or L-plate 5-screw connectors at every 4080 junction. **NO external reinforcement on the X-gantry beam** — the X-carriage is 2-sided (V-wheels on top AND bottom of exterior), so any protrusion past the 40mm faces blocks carriage travel.
-- **Y-axis:** 2x parallel 2080 rails, 1000mm span, dual motors (anti-racking)
+- **Y-axis:** 2x parallel 4080 C-Beam gantry rails, 1000mm span, dual motors (anti-racking)
 - **Z-axis (2026-10-11 reference; commissioning on hold):** 4x independent posts, each with a NEMA23 on top turning a Tr8x2 lead screw (bom/data.json ids 87-91). Bottom homing using StallGuard motor-load sensing is the design intent; sensing adequacy and any additional probe remain controls-review decisions. Supersedes the belt-driven Z. CAD (2026-10-12, BOM v2.9.0): derived GrokBot motor mount on each post top (id 24) with a lock collar + 8x16x5 thrust bearing on each side of its floor (ids 90, 92); screw on the C-channel centreline 5 mm inside the open face; Tr8x2 nut block on the carriage plate (id 87), which runs about 1 mm off the post's open face (SN 001; BOM v2.12.0); 608ZZ (id 89) in a printed bottom holder that is also the hard stop (id 91). Frame spacers at the post-to-end-beam joints are 6 mm (measured on SN 001, 2026-10-12). The historical CAD-derived carriage stroke (728.87 mm, associated with `CAD/z_travel.py`) is a review input, not verified usable travel or authority to set `position_max`.
-- **Gantry beam:** 2080 spanning Y, carried by dual-Y carriages
+- **Gantry beam:** two 1000 mm 4080 C-Beams spliced along X, carried by the dual Y carriages
 - **Motion:** GT2 belts on X/Y, Tr8x2 lead screws on Z, polycarbonate V-wheels on all axes
 - **Motors:** 7x NEMA23 8mm shaft (1X + 2Y + 4Z). The pumping system is a separate, related project (see Product Decisions).
 - **Controller reference:** BTT Kraken + Raspberry Pi 5 + Klipper. The actual board revision, driver hardware, Klipper driver declaration and sense resistors must be reconciled by qualified controls review; historical driver labels are not installed-hardware evidence.
@@ -69,7 +68,7 @@ review.
 ## Key Files
 | File | Purpose |
 |------|---------|
-| `bom/data.json` | **BOM source of truth** — v2.14.0; 74 reference entries, 203 approved supplier options (208 records incl. legacy `approved: false`), 37 named suppliers, 12 categories. Public pages get these counts from the build (`{{BOM_*}}` tokens in `scripts/build-cloudflare-pages.ps1`) |
+| `bom/data.json` | **BOM source of truth** — v2.20.0; 74 reference entries, 203 approved supplier options (208 records incl. legacy `approved: false`), 37 named suppliers, 12 categories. Public pages get these counts from the build (`{{BOM_*}}` tokens in `scripts/build-cloudflare-pages.ps1`) |
 | `bom/index.html` | BOM viewer (static, loads data.json, multi-supplier selection) |
 | `config.js` | Model variants, category order, project metadata |
 | `CAD/Components/` | OpenBuilds STEP parts library (70 files, CC BY-SA 4.0) |
@@ -83,6 +82,7 @@ review.
 ## CadQuery Environment
 - **Venv:** `cad_venv/` (gitignored, Python 3.11 + CadQuery 2.7.0); any Python 3.11 environment with CadQuery 2.7 works
 - **Assembly input:** `CAD/M3-2_V1.0_baseline.step` (LFS): the 146-part V1.0 assembly. The Fusion export it came from (`M3-2_V1.0.step`) is no longer available.
+- **Standalone mount:** BOM item 24 links the matching R2 STEP/STL, quantity four. The assembly generator, released STEP and assembly renders use the older boxed mounts.
 - **Assembly output:** `CAD/M3-2_Assembly.step` (LFS, 158 occurrences, 5,134,822 bytes); 32 wheels including eight on the dual-plate X carriage (reference placement approved 2026-10-22). Shared C-beam definition, `write_pcurves=False`, exact geometry-record sharing and conservative whitespace compaction through `CAD/step_compact.py` remain unchanged. Generator writes a local candidate first; preserve previous exports in Git LFS history. Reference placement approval does not establish fastening fit, preload, or physical validation.
 - **Probe script:** `CAD/probe_steps.py` (bounding box inspector for STEP files)
 - **Self-check harness:** `CAD/self_check.py` (inventory / interference / layout audit, lead-screw stack, firmware `position_max` vs measured Z travel — run before and after any model changes)
@@ -237,11 +237,7 @@ T-slot channels and sits below the wheel path → no exterior
 protrusion. External 5-hole plates were redundant AND would have
 interfered with the X-carriage wheel zone on the gantry beam.
 
-Frame top members (non-gantry 2m spans, 2 pieces) can optionally
-add a **6mm aluminum plate underneath at the splice** (bom/data.json
-id 82) for extra rigidity — cheaper than internal bonded
-reinforcement, and external is fine on these members because no
-carriage rides past them.
+The earlier optional 6 mm frame splice plate (item 82) is deprecated. Current M3-2 procurement uses the centered 2040 insert and slot bars.
 
 ### ❌ NO HEPA filter, carbon fiber bars, or LED lights
 ### ✅ Static JSON architecture (no third-party backend; see bom.m3-crete.com/bom)
@@ -284,7 +280,7 @@ the printed mounts are CLEARANCE parts, not threaded anchors.
 - **Primary structure: 4080 C-Beam** replaces 2040/2080 V-slot for Z-posts and Y-gantry rails
 - C opening points **inward** toward the printer cube (belt path inside the C)
 - C-beam endcaps removed (not realistic); profile rotated 180° so the opening faces the interior
-- **11 segments per kit + 1 spare = 12 ordered** per build
+- Historical April quantity. Current M3-2 item 67 lists 17 modeled pieces plus one procurement spare.
 - Source STEP: `CAD/Advanced/Linear Rail/C-Beam 40x80x1000 Linear Rail.step`
 
 ### Corner Joint Strategy

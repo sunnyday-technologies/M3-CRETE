@@ -1,0 +1,11 @@
+{
+  "triangles": 85646,
+  "unique_vertices": 42799,
+  "undirected_edges": 128469,
+  "each_edge_paired_with_opposite_winding": true,
+  "degenerate_triangles": 0,
+  "stl_volume_mm3": 99581.31996730702,
+  "step_volume_mm3": 99578.28932767315,
+  "volume_difference_pct": 0.003043474289765591,
+  "max_extent_difference_mm": 0.0
+}

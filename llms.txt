@@ -26,14 +26,14 @@ Variant parameters (quantity overrides) are defined in https://bom.m3-crete.com/
 
 ## Architecture (M3-2 default)
 
-- Frame: 4080 C-Beam primary structure (Z-posts, Y-gantry rails) plus 2040 bracing. All 1000 mm standard lengths. C opening points inward toward the cube.
-- X-axis: 2× 1000 mm 4080 spliced = 2000 mm envelope. Splice: one 1 m 2040 insert centered in the C-channel (small purchased or printed L-brackets at its ends, no adhesive) plus straight-line slot connector bars, in the gantry's front and back slots.
-- Y-axis: 2× parallel 2080 rails, 1000 mm span, dual motors (anti-racking).
+- Frame: 17 modeled 4080 C-Beam lengths, including Z posts, Y rails and the spliced X gantry. BOM item 67 adds one procurement spare. All 1000 mm standard lengths. C opening points inward toward the cube.
+- X-axis: 2× 1000 mm 4080 spliced = 2000 mm nominal span. Splice: one 1 m 2040 insert centered in the C-channel (small purchased or printed L-brackets at its ends, no adhesive) plus straight-line slot connector bars, in the gantry's front and back slots.
+- Y-axis: 2× parallel 4080 C-Beam gantry rails, 1000 mm span, dual motors (anti-racking).
 - Z-axis: Four independent posts, each with a NEMA23 motor and a Tr8×2 lead screw (8 mm nominal diameter, 2 mm lead).
 - Motion: GT2 belts on X (6 mm) and Y (10 mm), Tr8×2 lead screws on Z, polycarbonate V-wheels on all axes.
 - Motors: 7× NEMA23 8 mm shaft (1× X + 2× Y + 4× Z).
 - Controller reference: BIGTREETECH Kraken with a Raspberry Pi 5 running Klipper.
-- Z homing: The design specifies bottom homing using StallGuard motor-load sensing. A more sensitive probe may be needed. Z commissioning remains on hold pending qualified controls review: https://bom.m3-crete.com/build-guide/
+- Z homing: StallGuard-assisted Z leveling is designed to reference each corner to its aligned bottom stop using motor-load sensing. The four stop heights define the intended machine plane. A more sensitive probe may be needed. Z commissioning remains on hold pending qualified controls review: https://bom.m3-crete.com/build-guide/
 - Printhead target: 1.5 kg, 1″ Male NPT pipe connection, counter-weighted hose.
 - Open BOM component target: under USD 5,000 when self-sourced and self-assembled, where current commodity pricing and substitutions allow. This is a self-sourced component target, not a Sunnyday sale price.
 
@@ -53,6 +53,8 @@ Variant parameters (quantity overrides) are defined in https://bom.m3-crete.com/
 - Source of truth: https://bom.m3-crete.com/bom/data.json (JSON; current snapshot {{BOM_PARTS}} parts, {{BOM_OPTIONS}} approved options, {{BOM_SUPPLIERS}} named suppliers; verify the live JSON because counts can change).
 - Interactive viewer: https://bom.m3-crete.com/bom/
 - Viewer features: multi-supplier selection, coverage tracking, per-part quantity adjusters, "I have this" exclusion, Buy/Print/CNC toggle on fabricated parts, CSV/JSON export, model-variant selector (M3-1 / M3-2).
+
+The October 22 M3-2 STEP and assembly renders show 158 occurrences, 32 wheels and four older boxed Z mounts. BOM item 24 links the standalone R2 STEP/STL pair. See https://github.com/sunnyday-technologies/M3-CRETE/blob/main/CAD/Z_MOTOR_MOUNT_REVISIONS.md for the mounting interface differences.
 
 ## Companion projects
 

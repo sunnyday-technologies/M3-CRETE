@@ -19,9 +19,9 @@ sweep slides on in PROBE steps and bisects to the real contact.
 The stroke is the up travel plus the down travel from the modelled pose; the
 down limit should be the hard-stop blocks (id 91).
 
-A lead screw does not slip like a belt, so firmware position_max must stay
-below the stroke: with Z=0 at the build surface,
-    position_max <= position_endstop + stroke - MARGIN
+The result describes this model and pose. The installed datum, clearances,
+load and qualified controls review determine usable travel. Z commissioning
+remains on hold (docs/z-commissioning-hold.md).
 
 Run:   python CAD/z_travel.py [STEP]      (default CAD/M3-2_Assembly.step)
 """
@@ -131,8 +131,7 @@ def report(r):
     print(f"Z travel: {r['n_moving']} moving parts vs {r['n_static']} static parts")
     print(f"  up   {r['up']:7.2f} mm  first contact: {r['up_pair'][0]} -> {r['up_pair'][1]}")
     print(f"  down {r['down']:7.2f} mm  first contact: {r['down_pair'][0]} -> {r['down_pair'][1]}")
-    print(f"  stroke {r['stroke']:7.2f} mm  ->  position_max <= position_endstop + "
-          f"{math.floor(r['stroke'] - MARGIN)} (stroke - {MARGIN:.0f} mm margin)")
+    print(f"  modeled stroke {r['stroke']:.2f} mm. Installed travel and limits require separate review.")
 
 
 if __name__ == "__main__":

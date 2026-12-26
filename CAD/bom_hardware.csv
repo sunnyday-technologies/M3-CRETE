@@ -1,12 +1,12 @@
 item,qty,size,notes
 L-corner plate (5-hole 4080),0,5-hole 4080 series,Perpendicular C-beam joints (modeled in CAD)
-Inline splice plate (5-hole 4080),27,5-hole 4080 series,Parallel C-beams meeting end-to-end (e.g. top X rails at center)
+Unclassified C-beam proximity pairs,27,geometry only,Includes perpendicular joints and inline splices. See BOM items 5 and 65 for the splice design.
 M5 button-head SHCS,135,M5 x 10 mm,C-beam joint screws (5 per joint)
 M5 drop-in T-nut,135,"M5, 4080 series",Mating T-nuts in C-beam slots
 M5 SHCS,32,M5 x 40 mm,V-wheel axle bolt
 M5 nyloc nut,32,M5,V-wheel axle nut
 M5 flat washer,64,M5,Each side of v-wheel stack
-"Eccentric spacer 6mm (1/4 "")",16,6 mm OAL,ONE side of each wheel pair (12 total)
+"Eccentric spacer 6mm (1/4 "")",16,6 mm OAL,ONE side of each wheel pair
 Standard precision spacer 6mm,16,6 mm OAL,OTHER side of each wheel pair
 M5 SHCS,2,M5 x 30 mm,Smooth idler axle
 M5 nyloc nut,2,M5,Idler axle nut
