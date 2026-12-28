@@ -42,7 +42,7 @@ Developed by [Sunnyday Technologies](https://sunn3d.com).
 
 [Download the full STEP](https://media.githubusercontent.com/media/sunnyday-technologies/M3-CRETE/main/CAD/reviews/printhead/M3-2_Printhead_Exterior_Review.step) · [Rotate the model](https://m3-crete.com/printhead/?view=assembly) · [Standalone printhead](https://github.com/sunnyday-technologies/M3-CRETE-Printhead)
 
-The 388-component design review includes the front-mounted head and cable carriers. The head and carriage-side chain mount overlap in the current placement. See the [clearance results and measurement assumptions](CAD/reviews/printhead/README.md).
+The 384-component review includes the front-mounted printhead and a cable-chain bridge seated on both X-carriage plates. Separate lands guide the extruder and X-motor leads. [Inspect the bridge in 3D](https://m3-crete.com/printhead/?view=bridge). See the [clearance results and measurement assumptions](CAD/reviews/printhead/README.md).
 
 ## October reference CAD — 2026-10-22
 
