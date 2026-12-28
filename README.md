@@ -36,7 +36,15 @@ instructions.
 
 Developed by [Sunnyday Technologies](https://sunn3d.com).
 
-## Current reference CAD — 2026-10-22
+## M3-2 with the M3-CRETE Printhead
+
+[![M3-2 review assembly with the front-mounted printhead and a close-up of its exterior](CAD/reviews/printhead/assembly-preview.png)](CAD/reviews/printhead/README.md)
+
+[Download the full STEP](https://media.githubusercontent.com/media/sunnyday-technologies/M3-CRETE/main/CAD/reviews/printhead/M3-2_Printhead_Exterior_Review.step) · [Rotate the model](https://m3-crete.com/printhead/?view=assembly) · [Standalone printhead](https://github.com/sunnyday-technologies/M3-CRETE-Printhead)
+
+The 388-component design review includes the front-mounted head and cable carriers. The head and carriage-side chain mount overlap in the current placement. See the [clearance results and measurement assumptions](CAD/reviews/printhead/README.md).
+
+## October reference CAD — 2026-10-22
 
 The [full M3-2 STEP](https://media.githubusercontent.com/media/sunnyday-technologies/M3-CRETE/main/CAD/M3-2_Assembly.step)
 retains 158 occurrences and 32 V-wheels, with eight wheels on the dual-plate

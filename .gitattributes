@@ -23,3 +23,5 @@ CAD/reviews/2026-12-C/*.step -text
 CAD/reviews/2026-12-C/*.stl -text
 CAD/reviews/2026-12-C/M3-2_Full_Assembly_C_Local_Review.step filter=lfs diff=lfs merge=lfs -text
 CAD/reviews/2026-12-C/M3-2_Four_Corner_Interface_Review.step filter=lfs diff=lfs merge=lfs -text
+
+CAD/reviews/printhead/M3-2_Printhead_Exterior_Review.step filter=lfs diff=lfs merge=lfs -text
