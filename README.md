@@ -36,6 +36,12 @@ instructions.
 
 Developed by [Sunnyday Technologies](https://sunn3d.com).
 
+## Full-bed cable-chain motion study
+
+[![R3 cable chains following the simulated coverage print](CAD/reviews/r3-335-full-bed/full-bed-poster.jpg)](https://m3-crete.com/motion-study/)
+
+[Rotate the 434-component R3 assembly](https://m3-crete.com/motion-study/?view=model) · [Watch the simulated full-bed print](https://m3-crete.com/motion-study/#demo) · [Download the CAD and guide 3MFs](CAD/reviews/r3-335-full-bed/README.md)
+
 ## M3-2 with the M3-CRETE Printhead
 
 [![M3-2 review assembly with the front-mounted printhead and a close-up of its exterior](CAD/reviews/printhead/assembly-preview.png)](CAD/reviews/printhead/README.md)
