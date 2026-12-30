@@ -90,6 +90,7 @@ New-Item -ItemType Directory -Path (Join-Path $Target "bom") -Force | Out-Null
 Copy-PublicFile "bom\index.html"
 Copy-PublicFile "bom\data.json"
 Copy-PublicFile "bom\BUYING_GUIDE_PROMPT.md"
+Copy-PublicDirectory "bom\belts-and-lead-screws"
 if (Test-Path -LiteralPath (Join-Path $RepoRoot "bom\m3-2-final-hardware-pack.json") -PathType Leaf) {
   Copy-PublicFile "bom\m3-2-final-hardware-pack.json"
 }

@@ -36,13 +36,15 @@ instructions.
 
 Developed by [Sunnyday Technologies](https://sunn3d.com).
 
-## M3-2 with the M3-CRETE Printhead
+## M3-2 guided overhead R3
 
-[![M3-2 review assembly with the front-mounted printhead and a close-up of its exterior](CAD/reviews/printhead/assembly-preview.png)](CAD/reviews/printhead/README.md)
+[![The guided R3 during its simulated full-bed print](images/m3-2-r3-guided-full-bed.jpg)](https://m3-crete.com/motion-study/#demo)
 
-[Download the full STEP](https://media.githubusercontent.com/media/sunnyday-technologies/M3-CRETE/main/CAD/reviews/printhead/M3-2_Printhead_Exterior_Review.step) · [Rotate the model](https://m3-crete.com/printhead/?view=assembly) · [Standalone printhead](https://github.com/sunnyday-technologies/M3-CRETE-Printhead)
+The overhead trolley carries the Y run. A 335 mm guide with rollers supports the lower return of the drop chain at the moving X carriage. The demo shows the cable path during a simulated full-bed print at four assumed sag levels.
 
-The 384-component review includes the front-mounted printhead and a cable-chain bridge seated on both X-carriage plates. Separate lands guide the extruder and X-motor leads. [Inspect the bridge in 3D](https://m3-crete.com/printhead/?view=bridge). See the [clearance results and measurement assumptions](CAD/reviews/printhead/README.md).
+[Rotate the 434-component assembly](https://m3-crete.com/motion-study/?view=model) · [Watch the full-bed simulation](https://m3-crete.com/motion-study/#demo) · [Download the R3 CAD and guide 3MFs](CAD/reviews/r3-335-full-bed/)
+
+The [earlier two-plate carriage review](CAD/reviews/printhead/README.md) documents the printhead fit. The [standalone printhead project](https://github.com/sunnyday-technologies/M3-CRETE-Printhead) has the exterior model.
 
 ## October reference CAD — 2026-10-22
 

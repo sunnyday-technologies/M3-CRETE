@@ -63,4 +63,4 @@ def index(root):
 if __name__ == "__main__":
     root = Path(sys.argv[1])
     output = root / ".well-known/editorial-pages.json"
-    output.write_text(json.dumps(index(root), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.write_bytes((json.dumps(index(root), ensure_ascii=False, indent=2) + "\n").encode("utf-8"))

@@ -48,6 +48,10 @@ Variant parameters (quantity overrides) are defined in https://bom.m3-crete.com/
 - HEPA filter, carbon-fiber bars, LED lights.
 - Pump system — separate proprietary product (NemoCrete), not part of M3-CRETE.
 
+## Worked example
+
+- [Which M3-2 axes use belts and which use lead screws?](https://bom.m3-crete.com/bom/belts-and-lead-screws/) - Check the M3-2 bill of materials against the drawing revision. X and Y use GT2 belts. Four Tr8×2 lead screws lift the gantry on Z. Z-axis commissioning remains on hold.
+
 ## Bill of Materials
 
 - Source of truth: https://bom.m3-crete.com/bom/data.json (JSON; current snapshot {{BOM_PARTS}} parts, {{BOM_OPTIONS}} approved options, {{BOM_SUPPLIERS}} named suppliers; verify the live JSON because counts can change).

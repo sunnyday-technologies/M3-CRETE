@@ -36,6 +36,17 @@ jobs:
         shell: pwsh
         run: ./scripts/build-cloudflare-pages.ps1
 
+      - name: Verify the reviewed BOM bundle when the commit includes a release seal
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          expected=$(git log -1 --format='%(trailers:key=BOM-Publish-SHA256,valueonly)')
+          if [[ -n "$expected" ]]; then
+            cd .cloudflare/pages/m3-crete
+            actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f 1)
+            [[ "$actual" == "$expected" ]]
+          fi
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
         with:
