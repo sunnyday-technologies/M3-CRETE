@@ -4,6 +4,10 @@
 with cementitious material extrusion in controlled R&D, laboratory, or
 supervised institutional settings.**
 
+**Students, clay artists and masons are welcome** on supervised projects.
+M3-CRETE has not printed clay yet. Finding out how to print large in clay, then
+move to cement, is an open project: [see where to start](https://m3-crete.com/large-clay-printing/).
+
 M3-CRETE is an experimental open-hardware reference design, not a consumer
 product, hobby kit, finished machine, certified construction printer, or
 structural concrete production system.
